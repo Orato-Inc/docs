@@ -4,10 +4,10 @@ description: "Choose your assistant's voice provider, model, voice, and speaking
 icon: "microphone"
 ---
 
-The **Voice** tab controls how your assistant sounds and which languages it uses.
+The **Voice** section controls how your assistant sounds and which languages it uses.
 
 <Frame>
-  ![Voice tab](/images/app/assistant-voice.png)
+  ![Voice tab](/images/app/assistant-voice.jpg)
 </Frame>
 
 ## Voice
@@ -23,7 +23,7 @@ The **Voice** tab controls how your assistant sounds and which languages it uses
     Click **Preview** to hear the selected voice.
   </Step>
   <Step title="Set the speed">
-    Drag the **Speed** slider. The preview replays automatically when you release it, and **Talk** uses the same speed.
+    Drag the **Speed** slider. The preview replays automatically when you release it, and **Test agent** uses the same speed.
   </Step>
 </Steps>
 
@@ -31,7 +31,7 @@ The **Voice** tab controls how your assistant sounds and which languages it uses
 
 | Provider | Example models | Speed range | Good for |
 | --- | --- | --- | --- |
-| **Cartesia** | Sonic 3 | 0.6x to 1.5x | Natural, low-latency English and Indian voices. Default choice. |
+| **Cartesia** | Sonic 3.6 | 0.6x to 1.5x | Natural, low-latency English and Indian voices. Default choice. |
 | **ElevenLabs** | Turbo v2.5, Flash 2.5 | 0.7x to 1.2x | Highly expressive voices |
 | **Sarvam** | Bulbul v3 | 0.5x to 2x | Hindi, Indian English, and Indian regional languages |
 | **Smallest AI** | Lightning v3.1 Pro | 0.5x to 2x | The lowest voice cost per minute |
@@ -60,6 +60,15 @@ The primary language also guides which [transcriber](/assistants/advanced#transc
 ### Auto switch language
 
 Turn on **Auto switch language** to let the agent follow the caller. If the caller switches language mid-call, the agent switches too.
+
+When switching is on, choose the languages the agent can switch to:
+
+| Field | Notes |
+| --- | --- |
+| **Secondary language** | The second language callers are most likely to use, for example **English** for a Hindi-first agent |
+| **Additional languages** | Optional extra languages |
+
+Pick only the languages your callers actually speak. An agent can use up to **4 languages** in total, including the primary language.
 
 <Note>
   For the best results in a non-English language, also translate your instructions with **Translate prompt** on the [Prompt](/assistants/prompt#translate-prompt) tab and choose a voice that supports that language.

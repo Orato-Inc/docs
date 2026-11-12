@@ -4,15 +4,15 @@ description: "Top up your prepaid wallet, understand what you're charged for, an
 icon: "wallet"
 ---
 
-Orato uses a prepaid **wallet** in USD. Calls and phone numbers are paid from your wallet balance.
+Orato uses a prepaid **wallet** in USD. AI calls, manual calls, phone numbers, and extra call lines are all paid from your wallet balance.
 
 <Frame>
-  ![Billing & Credits](/images/app/settings-billing.png)
+  ![Billing & Credits](/images/app/settings-billing.jpg)
 </Frame>
 
 ## Check your balance
 
-Your balance is always visible in the top bar of the app. Full details are in **Settings → Billing & Credits**, which shows the **Current balance** in USD with an approximate INR value.
+Your balance is always visible in the top bar of the app. Click the **\+** next to it to add funds. Full details are in **Settings → Billing & Credits**, which shows the **Current balance** in USD with an approximate INR value.
 
 ## Add funds
 
@@ -37,16 +37,51 @@ Your balance is always visible in the top bar of the app. Full details are in **
 | Charge | How it's billed |
 | --- | --- |
 | **Calls and conversations** | Per billable minute, based on the assistant's transcriber, AI model, voice, and platform cost. See the live estimate in the assistant editor. |
-| **Phone numbers** | Monthly price shown when you buy the number |
+| **Manual calls** | Per connected minute, for calls your team dials from the browser |
+| **Phone numbers** | Monthly price shown when you buy the number, renewed monthly |
+| **Extra call lines** | \$8.00 per line per month. See [Call concurrency](#call-concurrency). |
 
-Track spend on the [Dashboard](/dashboard) (**Usage cost (USD)** and **Billable Minutes**) and per conversation on [Conversations](/conversations).
+Track spend on [Analytics](/dashboard) (**Usage cost (USD)** and **Billable Minutes**), per campaign in [campaign details](/campaigns#campaign-details) (**Cost breakdown**), and per conversation on [Conversations](/conversations).
 
 <Warning>
   Top up before launching a campaign so calls aren't interrupted by a low balance.
 </Warning>
 
+## Call concurrency
+
+<Frame>
+  ![Call Concurrency and Invoices](/images/app/settings-concurrency.jpg)
+</Frame>
+
+**Call concurrency** is how many calls your organization can run at the same time across AI voice agents, campaigns, inbound calls, and manual dials. Each simultaneous call uses one **line**.
+
+The **Call Concurrency** card in **Settings → Billing & Credits** shows:
+
+- **Active calls** right now (for example **0 active calls (idle)**)
+- **Parallel Call Lines**: your total capacity
+- How many lines are **base included** (every organization gets **2**)
+
+### Add lines
+
+<Steps>
+  <Step title="Open Call Concurrency">
+    Go to **Settings → Billing & Credits** and find **Call Concurrency**.
+  </Step>
+  <Step title="Add concurrency">
+    Click **Add concurrency** and choose how many extra lines you need. Each line costs **\$8.00 per month**, and you can add up to **10** more.
+  </Step>
+</Steps>
+
+Extra lines are monthly leases billed from your wallet. Upgrades take effect immediately, with no need to reconfigure phone numbers.
+
+<Tip>
+  If campaigns run slowly or inbound callers can't get through while a campaign is running, you may be out of lines. Add lines, or limit a campaign with **Lines for this campaign** in its [settings](/campaigns#step-3-review-and-launch).
+</Tip>
+
 ## Invoices
 
 GST tax invoices for your purchases are listed under **Invoices** with invoice number, date, amount, and status. Invoice numbers follow the format `OR/sequence/FY` and are never reused.
 
-Set the legal name, address, and GSTIN printed on invoices under [Workspace](/account/settings#workspace).
+Click **View** to open an invoice or **PDF** to download it. Set the legal name, address, and GSTIN printed on invoices under [Workspace](/account/settings#workspace).
+
+Click **See who did what** to open the [Activity log](/activity-log) and review billing changes made by your team.

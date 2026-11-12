@@ -12,51 +12,75 @@ By the end of this guide you'll have a working AI assistant you can talk to in y
 
 ## 1. Create an assistant
 
-<Steps>
-  <Step title="Open AI Assistants">
-    In the sidebar, click **AI Assistants**. Start from one of the **Agent templates** or click **+ Create Assistant** to start blank.
+You can create your first assistant in two ways:
 
-    <Frame>
-      ![AI Assistants page with agent templates](/images/app/assistants.png)
-    </Frame>
-  </Step>
-  <Step title="Write the prompt">
-    On the **Prompt** tab:
+<Tabs>
+  <Tab title="With Podium (fastest)">
+    <Steps>
+      <Step title="Open Podium">
+        Click **Podium** at the top of the sidebar.
+      </Step>
+      <Step title="Describe your agent">
+        Type what the agent should do, or click a starter such as **Calls my leads**, **Answers my phone**, **Talks on my website**, or **Start from my website**.
+      </Step>
+      <Step title="Answer a few questions">
+        Paste your website, confirm your business name, and pick languages, a voice, and the agent's name. The **Your agent** panel fills in as you go.
+      </Step>
+      <Step title="Build">
+        Click the build button (for example **Build Priya**). Your assistant appears in **AI Assistants**, ready to test.
+      </Step>
+    </Steps>
 
-    - Enter an **Agent name**, for example `Priya`.
-    - Optionally add a **First message**, for example `Hi {{customer_name}}, this is Priya calling from Acme Realty.`
-    - Under **Generate & refine**, pick a conversation style (**Follow my steps** or **Chat naturally**), describe your agent in a sentence or two, and click **Generate**. Orato writes the instructions for you.
+    See [Podium](/podium) for the full walkthrough.
+  </Tab>
+  <Tab title="In the editor">
+    <Steps>
+      <Step title="Open AI Assistants">
+        In the sidebar, click **AI Assistants**. Start from one of the **Agent templates** or click **\+ Create Assistant** to start blank.
 
-    <Frame>
-      ![Prompt tab](/images/app/assistant-prompt.png)
-    </Frame>
+        <Frame>
+          ![AI Assistants page with agent templates](/images/app/assistants.jpg)
+        </Frame>
+      </Step>
+      <Step title="Write the prompt">
+        In the **Prompt** section:
 
-    <Tip>
-      Have a website? Click **Import from website**. Orato imports your pages into the knowledge base and helps you confirm business facts for the prompt.
-    </Tip>
-  </Step>
-  <Step title="Choose a voice">
-    On the **Voice** tab, pick a provider (Cartesia, ElevenLabs, Sarvam, or Smallest AI), a voice, and the speed. Click **Preview** to hear it. Set the **Primary language** the agent starts in.
-  </Step>
-  <Step title="Pick a role and AI model">
-    On the **Settings** tab, choose the **Role**:
+        - Enter an **Agent name**, for example `Priya`.
+        - Optionally add a **First message**, for example `Hi {{customer_name}}, this is Priya calling from Acme Realty.`
+        - Under **Generate & refine**, pick a conversation style (**Follow my steps** or **Chat naturally**), describe your agent in a sentence or two, and click **Generate**. Orato writes the instructions for you.
 
-    - **Outbound** to call leads
-    - **Inbound** to answer calls to your number
-    - **Web Widget** to talk to visitors on your website
+        <Frame>
+          ![Prompt tab](/images/app/assistant-prompt.jpg)
+        </Frame>
 
-    Then choose the **AI Brain** provider and model. The default, Anthropic Claude Haiku 4.5, is a good starting point.
-  </Step>
-  <Step title="Save">
-    Click **Create Assistant**. You can come back and edit any tab later.
-  </Step>
-</Steps>
+        <Tip>
+          Have a website? Click **Import from website**. Orato imports your pages into the knowledge base and helps you confirm business facts for the prompt.
+        </Tip>
+      </Step>
+      <Step title="Choose a voice">
+        In the **Voice** section, pick a provider (Cartesia, ElevenLabs, Sarvam, or Smallest AI), a voice, and the speed. Click **Preview** to hear it. Set the **Primary language** the agent starts in.
+      </Step>
+      <Step title="Pick a role and AI model">
+        In the **Settings** section, choose the **Role**:
+
+        - **Outbound** to call leads
+        - **Inbound** to answer calls to your number
+        - **Web Widget** to talk to visitors on your website
+
+        Then choose the **AI Brain** provider and model. The default, Anthropic Claude Haiku 4.5, is a good starting point.
+      </Step>
+      <Step title="Save">
+        Click **Create Assistant**. You can come back and edit any section later.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
 
 ## 2. Test it in your browser
 
-You don't need a phone number to test. Open your assistant and use **Talk** to start a live voice conversation in the browser. Try the questions your customers usually ask and listen for anything that sounds off.
+You don't need a phone number to test. Open your assistant and click **Test agent** at the top right of the editor. Use the **Voice** tab to talk to it through your microphone, or the **Chat** tab to type. Try the questions your customers usually ask and listen for anything that sounds off.
 
-After each test, open **Conversations** to review what happened and refine the prompt.
+Refine the prompt and test again until the conversation feels right.
 
 ## 3. Go live
 
@@ -70,10 +94,10 @@ After each test, open **Conversations** to review what happened and refine the p
         In your assistant's **Settings** tab, choose the number under **Outbound caller ID**.
       </Step>
       <Step title="Add leads">
-        Go to **Leads → Create batch**. Add contacts manually or upload a CSV/Excel file with `name` and `phone` columns.
+        Go to **Leads → Add leads**. Choose **Upload a file** for a CSV or Excel list (you'll match the phone and name columns), or **Add one lead**.
       </Step>
       <Step title="Call">
-        For one lead, go to **Calls → Make call**. For a whole batch, go to **Campaigns → Create campaign**.
+        For one lead, go to **Logs → Make call**, or click **AI call** on the lead. For a whole list, click **Start campaign** on the list or go to **Campaigns → Create campaign**.
       </Step>
     </Steps>
   </Tab>
@@ -116,10 +140,14 @@ After each test, open **Conversations** to review what happened and refine the p
 
 ## Before you go live
 
-<Check>Test the assistant with **Talk** and review the transcript in **Conversations**.</Check>
+<Check>Test the assistant with **Test agent**, including difficult callers.</Check>
 <Check>Attach knowledge documents if the assistant needs to answer product or pricing questions.</Check>
 <Check>Add a **Transfer to Human** number in **Advanced** so callers can reach a person.</Check>
 <Check>Top up your wallet in **Settings → Billing & Credits**.</Check>
+
+<Check>
+  Make sure you have enough [call lines](/account/billing#call-concurrency) for campaigns and inbound calls running at the same time.
+</Check>
 
 ## Next steps
 
@@ -131,7 +159,7 @@ After each test, open **Conversations** to review what happened and refine the p
     Write instructions that sound natural on calls.
   </Card>
   <Card title="Campaigns" icon="bullhorn" href="/campaigns">
-    Call a full lead batch automatically.
+    Call a full lead list automatically.
   </Card>
   <Card title="Tutorials" icon="graduation-cap" href="/tutorials/overview">
     Step-by-step builds for common use cases.

@@ -35,7 +35,7 @@ Every conversation on Orato flows through three stages that repeat for each turn
 
     | Role | What it does |
     | --- | --- |
-    | **Outbound** (Call my leads) | Dials your contact list and qualifies leads. Used by campaigns and the **Make call** button. |
+    | **Outbound** (Call my leads) | Dials your contact list and qualifies leads. Used by campaigns, the **Make call** button, and **AI call** on a lead. |
     | **Inbound** (Answer incoming calls) | Picks up calls to one of your phone numbers automatically. |
     | **Web Widget** (Embed on my website, beta) | Lets visitors start a voice call or a text chat from your site. |
   </Accordion>
@@ -43,13 +43,13 @@ Every conversation on Orato flows through three stages that repeat for each turn
     The written guide your assistant follows on every conversation: who it is, what the goal is, how to speak, and what to avoid. Orato can generate instructions for you and structure them into sections. See [Prompt](/assistants/prompt).
   </Accordion>
   <Accordion title="Variables" icon="brackets-curly">
-    Placeholders such as `{{customer_name}}` that Orato fills in for each lead, so the assistant can greet people by name.
+    Placeholders such as `{{customer_name}}` that Orato fills in for each conversation. Create custom variables like `{{policy_number}}` and map them to lead list columns in a campaign. See [Variables](/assistants/variables).
   </Accordion>
-  <Accordion title="Lead batch" icon="users">
-    A named group of contacts, created manually or from a CSV or Excel file. Campaigns call one batch at a time. See [Leads](/leads).
+  <Accordion title="Lead list" icon="users">
+    A named group of contacts (also called a batch), uploaded from a CSV or Excel file or added one by one. Extra columns are kept as lead details. Campaigns call one list at a time. See [Leads](/leads).
   </Accordion>
   <Accordion title="Campaign" icon="bullhorn">
-    Connects a lead batch to an outbound assistant and calls every lead at the call rate you set, immediately or on a schedule. See [Campaigns](/campaigns).
+    Connects a lead list to an outbound assistant and calls every lead, immediately or at a scheduled time, using the call lines you allow. See [Campaigns](/campaigns).
   </Accordion>
   <Accordion title="Conversation" icon="messages">
     A record of one voice or chat interaction, with contact, assistant, duration, summary, outcome, and billing. See [Conversations](/conversations).
@@ -57,8 +57,17 @@ Every conversation on Orato flows through three stages that repeat for each turn
   <Accordion title="Knowledge base" icon="book">
     Documents (PDF, TXT, DOCX) and imported website pages your assistant searches during calls and widget chats. See [Knowledge base](/knowledge-base).
   </Accordion>
+  <Accordion title="Call line (concurrency)" icon="layer-group">
+    One simultaneous call. Every organization has 2 lines included, shared by campaigns, inbound calls, and manual calls. Add more in [Billing and credits](/account/billing#call-concurrency).
+  </Accordion>
+  <Accordion title="Manual call" icon="headset">
+    A call a person on your team places from the browser dialer, without AI. See [Manual calls](/manual-calls).
+  </Accordion>
+  <Accordion title="Podium thread" icon="wand-magic-sparkles">
+    A saved chat in Podium where you describe an agent and Orato builds it. See [Podium](/podium).
+  </Accordion>
   <Accordion title="Wallet" icon="wallet">
-    Your prepaid USD balance. Calls and phone numbers are paid from the wallet. See [Billing and credits](/account/billing).
+    Your prepaid USD balance. AI calls, manual calls, phone numbers, and extra call lines are paid from the wallet. See [Billing and credits](/account/billing).
   </Accordion>
 </AccordionGroup>
 
@@ -71,9 +80,10 @@ While you build an assistant, Orato shows a live per-minute estimate at the top 
 | **Transcriber** | Speech-to-text |
 | **LLM** | The AI model's processing, which varies by provider and model |
 | **Voice** | Text-to-speech, which varies by voice provider |
+| **Telephony** | The phone line for calls |
 | **Platform** | Orato platform fee |
 
-The estimate updates as you change providers, so you can compare options before saving. For example, a default setup with Anthropic Claude Haiku 4.5 and a Cartesia voice shows about **$0.059 per minute**. Phone number rental is billed separately (see [Phone numbers](/phone-numbers)).
+The estimate updates as you change providers, so you can compare options before saving. For example, a Hindi and English agent with a Cartesia voice and a Gemini model shows about **\$0.07 per minute** (about ₹6.6). Phone number rental and extra call lines are billed separately (see [Phone numbers](/phone-numbers) and [Call concurrency](/account/billing#call-concurrency)).
 
 <Note>
   Figures in this documentation reflect the dashboard at the time of writing. Always check the live estimate in the assistant editor for current pricing.

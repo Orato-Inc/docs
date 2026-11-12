@@ -1,59 +1,102 @@
 ---
 title: "AI Assistants"
-description: "Create and manage the voice agents that run your campaigns, answer inbound calls, and talk to visitors on your website."
+description: "Create, test, and manage the voice agents that run your campaigns, answer inbound calls, and talk to visitors on your website."
 icon: "robot"
 ---
 
 An AI Assistant is a voice agent configured for one job: qualifying leads, answering support calls, booking appointments, or helping website visitors. You set it up once, and it handles every conversation the same way.
 
 <Frame>
-  ![AI Assistants page](/images/app/assistants.png)
+  ![AI Assistants page](/images/app/assistants.jpg)
 </Frame>
 
 ## The Assistants page
 
 Go to **AI Assistants** in the sidebar. The page shows:
 
-- **Your assistants**: every assistant in your workspace. Use the search box to find one by name or ID.
+- **Your assistants**: a card for every assistant, showing its name, ID (click to copy), caller ID or inbound number, role badge (**OUTBOUND**, **INBOUND**, or **WIDGET**), and number of calls. Use **Search by name or ID** to find one.
 - **Agent templates**: ready-made starting points for common use cases. See [Assistant templates](/assistant-templates).
+
+### Assistant actions
+
+Click the play icon on a card to test it straight away, or open the **...** menu:
+
+| Action | What it does |
+| --- | --- |
+| **Edit** | Open the assistant editor |
+| **Test** | Open the test panel and talk or chat with the assistant |
+| **Analytics** | See calls, success rate, and activity for this assistant |
+| **Clone** | Make a copy to experiment without touching the original |
+| **Create campaign** | Start the campaign wizard with this assistant selected |
+| **Delete** | Remove the assistant |
 
 ## Create an assistant
 
-Click **+ Create Assistant**, or click a template to start with its prompt pre-filled. The editor has these tabs:
+There are three ways to create an assistant:
+
+<CardGroup cols={3}>
+  <Card title="Podium (beta)" icon="wand-magic-sparkles" href="/podium">
+    Describe what you need and answer a few questions. Podium builds it for you.
+  </Card>
+  <Card title="From a template" icon="layer-group" href="/assistant-templates">
+    Click a template under **Agent templates** to start with its prompt pre-filled.
+  </Card>
+  <Card title="From scratch" icon="pen-to-square">
+    Click **\+ Create Assistant** and fill in each section yourself.
+  </Card>
+</CardGroup>
+
+## The assistant editor
+
+The editor has a menu of sections on the left, under the assistant's name and role:
 
 <CardGroup cols={2}>
   <Card title="Prompt" icon="file-lines" href="/assistants/prompt">
     Agent name, first message, and instructions. Generate a prompt, import from your website, or translate it.
   </Card>
+
+  <Card title="Variables" icon="brackets-curly" href="/assistants/variables">
+    Custom placeholders, like a policy number or due date, filled in for each lead.
+  </Card>
+
   <Card title="Voice" icon="microphone" href="/assistants/voice-and-language">
     Voice provider, model, voice, speed, primary language, and automatic language switching.
   </Card>
-  <Card title="Settings" icon="sliders" href="/assistants/settings">
-    Role, caller ID or inbound number, AI model, temperature, who speaks first, and interruption sensitivity.
-  </Card>
+
   <Card title="Branding" icon="palette" href="/assistants/branding">
     Colors, logo, and copy for the website widget. Shown only for Web Widget assistants.
   </Card>
+
+  <Card title="Settings" icon="sliders" href="/assistants/settings">
+    Role, caller ID or inbound number, AI model, temperature, who speaks first, and interruption sensitivity.
+  </Card>
+
   <Card title="Advanced" icon="gear" href="/assistants/advanced">
     Transcriber, call limits, end call phrases, recording, transfer to a human, ticketing, and knowledge documents.
   </Card>
 </CardGroup>
 
-When you're done, click **Create Assistant**. Click **Cancel** to leave without saving.
+When you create a new assistant, click **Create Assistant** at the bottom of the editor. When you edit an existing one, click **Save changes**. Click **Cancel** to leave without saving.
 
 ## Live cost estimate
 
-The top of the editor shows the estimated cost per minute in USD and INR, split into **Transcriber**, **LLM**, **Voice**, and **Platform**. It updates as you change providers and models.
+Every section of the editor shows the estimated cost per minute at the top, in USD with an approximate INR value (for example **~\$0.07065 / min ≈ ₹6.63/min**). A colored bar splits it into:
 
-<Frame>
-  ![Voice tab with live per-minute cost estimate](/images/app/assistant-voice.png)
-</Frame>
+| Component | What it covers |
+| --- | --- |
+| **Transcriber** | Speech-to-text |
+| **LLM** | The AI model, which varies by provider and model |
+| **Voice** | Text-to-speech, which varies by voice provider |
+| **Telephony** | The phone line for calls |
+| **Platform** | Orato platform fee |
+
+The estimate updates as you change providers and models, so you can compare options before saving.
 
 ## Roles at a glance
 
 | Role | Use it to | You'll need |
 | --- | --- | --- |
-| **Outbound** | Call leads from campaigns or the **Make call** button | An **Outbound caller ID** (a number you own) |
+| **Outbound** | Call leads from campaigns, **Make call**, or **AI call** on a lead | An **Outbound caller ID** (a number you own) |
 | **Inbound** | Answer calls to your business number | An **Inbound phone number** |
 | **Web Widget** (beta) | Talk or chat with website visitors | A public API key and the widget script |
 
@@ -61,17 +104,44 @@ You can test any assistant in the browser before you connect a number.
 
 ## Test your assistant
 
-Use **Talk** in the assistant editor to have a live voice conversation in your browser. Talk uses the voice and speed you selected on the **Voice** tab. After testing, review the transcript in [Conversations](/conversations) and refine the prompt.
+<Frame>
+  ![Test agent panel next to the editor](/images/app/assistant-test.jpg)
+</Frame>
+
+Click **Test agent** at the top right of the editor, or **Test** on an assistant's card. A test panel opens on the right with two tabs:
+
+- **Voice**: press the call button and talk to the assistant through your microphone. It uses the voice and speed set in **Voice**.
+- **Chat**: type messages to check the assistant's answers quickly, without audio.
+
+Click **End Call** to close the session. Test sessions use your variables' default values and are hidden from analytics unless you choose to include them.
 
 <Tip>
   Test the hard cases, not only the happy path: a caller who is busy, one who asks for a human, one who asks about pricing, and one who switches language.
 </Tip>
 
+## Assistant analytics
+
+<Frame>
+  ![Assistant analytics](/images/app/assistant-analytics.jpg)
+</Frame>
+
+Choose **Analytics** from an assistant's **...** menu. By default it shows real conversations only (phone calls and website widget sessions). Turn on **Include in-app tests** to count test sessions too.
+
+| Tab | What it shows |
+| --- | --- |
+| **Overview** | **Total calls**, **Success rate**, **Avg duration**, **Total talk time**, and **Call distribution** (successful vs. failed) |
+| **Activity** | Every call with date and time, source (for example **Outbound call**), phone number, duration, status, and outcome |
+| **Performance** | A **Current performance summary** of success rate, call duration, and total activity |
+
+<Note>
+  Automated call quality scoring, sentiment analysis, optimization recommendations, and trend insights are coming soon to the **Performance** tab.
+</Note>
+
 ## Next steps
 
 <CardGroup cols={2}>
   <Card title="Write the prompt" icon="file-lines" href="/assistants/prompt">
-    Start with the most important tab.
+    Start with the most important section.
   </Card>
   <Card title="Prompting guide" icon="pen-nib" href="/prompting-guide">
     Best practices for voice instructions.

@@ -1,10 +1,10 @@
 ---
 title: "Run a lead qualification campaign"
-description: "Import leads, build a qualifier assistant from a template, and call the whole batch with a campaign."
+description: "Import leads, build a qualifier assistant from a template or with Podium, and call the whole list with a campaign."
 icon: "filter"
 ---
 
-In this tutorial you'll call a list of property enquiries, qualify each lead on budget, location, and timeline, and see the results on the dashboard. Swap in your own industry as you go.
+In this tutorial you'll call a list of property enquiries, qualify each lead on budget, location, and timeline, and see the results in campaign details and Logs. Swap in your own industry as you go.
 
 **You'll need:** a wallet balance, a phone number for caller ID, and a CSV of leads.
 
@@ -18,10 +18,14 @@ In this tutorial you'll call a list of property enquiries, qualify each lead on 
     Ananya Iyer,+919812345678,Wants a villa,Bengaluru
     ```
 
-    Go to **Leads → Create batch → Batch with CSV**, name the batch `Property enquiries - October`, upload the file, and click **Create Batch with CSV**.
+    Go to **Leads → Add leads → Upload a file** and choose the file. Set **List name** to `Property enquiries - October`, check that `phone` is matched to **Phone** and `name` to **Name** (keep the other columns as details), and click **Import rows**.
   </Step>
   <Step title="Create the assistant from a template">
     Go to **AI Assistants** and click **Real Estate Lead Qualifier**. The first message and instructions are filled in for you.
+
+    <Tip>
+      Prefer a guided setup? Open [Podium](/podium), click **Calls my leads**, and paste your website. Then come back to these steps to fine-tune the assistant.
+    </Tip>
 
     - Set **Agent name** to `Priya`.
     - In the instructions, replace the generic company and city with your own.
@@ -49,25 +53,23 @@ In this tutorial you'll call a list of property enquiries, qualify each lead on 
     Click **Create Assistant**.
   </Step>
   <Step title="Test before you launch">
-    Use **Talk** to play a few leads: an interested buyer, a busy person, and someone who isn't interested. Refine the prompt until all three go well.
+    Use **Test agent** to play a few leads: an interested buyer, a busy person, and someone who isn't interested. Refine the prompt until all three go well.
 
-    Then create a small batch with your own number and run a one-lead campaign to hear a real call.
+    Then add your own number to a small list and run a one-lead campaign, or use **AI call** on that lead, to hear a real call.
   </Step>
   <Step title="Launch the campaign">
-    Go to **Campaigns → + Create campaign**:
+    Click **Start campaign** on your list, or go to **Campaigns → + Create campaign**:
 
-    - **Campaign Name**: `Property enquiries - October`
-    - **Lead Batch**: the batch you created
-    - **Select Assistant**: Priya
-    - **Call rate**: 1 to 2 calls per minute
-    - **Schedule**: Start Immediately, or schedule for business hours
+    - **Agent** step: name the campaign `Property enquiries - October` and choose **Priya**.
+    - **Lead file** step: pick **Property enquiries - October** under **Or use a list you uploaded before**.
+    - **Review and launch** step: keep **Skip leads called in the last 30 days** on, and choose **Now** or **Pick a date and time** within business hours. Under **More settings**, limit **Lines for this campaign** if you need lines free for inbound calls.
 
-    Click **Create Campaign**.
+    Click **Launch campaign**.
   </Step>
   <Step title="Track results">
-    - Watch progress on the **Campaigns** page.
-    - See outcomes (Connected, No Answer, Callback, Not Interested, Qualified) on the **Dashboard**.
-    - Read summaries on **Conversations** and schedule site visits for qualified leads on **Meetings**.
+    - Open the campaign from **Campaigns** to see progress, contact rate, qualification rate, outcomes, and cost.
+    - Filter **Logs → Calls** by **Qualified** and open **Transcript & summary** to read what each lead said.
+    - Schedule site visits for qualified leads on **Meetings**, or call hot leads yourself with [Manual calls](/manual-calls).
   </Step>
 </Steps>
 

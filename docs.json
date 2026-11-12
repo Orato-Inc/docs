@@ -18,7 +18,8 @@
               "home",
               "introduction",
               "platform",
-              "quick-start"
+              "quick-start",
+              "podium"
             ]
           },
           {
@@ -26,6 +27,7 @@
             "pages": [
               "ai-assistant",
               "assistants/prompt",
+              "assistants/variables",
               "assistants/voice-and-language",
               "assistants/settings",
               "assistants/advanced",
@@ -46,7 +48,8 @@
               "leads",
               "campaigns",
               "calls/outbound",
-              "calls/inbound"
+              "calls/inbound",
+              "manual-calls"
             ]
           },
           {
@@ -55,6 +58,7 @@
               "dashboard",
               "calls",
               "conversations",
+              "activity-log",
               "meetings"
             ]
           },
@@ -83,6 +87,7 @@
             "group": "Integrations",
             "pages": [
               "integrations/overview",
+              "integrations/slack",
               "integrations/ticketing",
               "integrations/google-calendar",
               "integrations/messaging-and-notifications"
@@ -113,7 +118,8 @@
               "tutorials/lead-qualification-campaign",
               "tutorials/inbound-receptionist",
               "tutorials/website-voice-assistant",
-              "tutorials/hindi-assistant"
+              "tutorials/hindi-assistant",
+              "tutorials/personalized-reminders"
             ]
           }
         ]

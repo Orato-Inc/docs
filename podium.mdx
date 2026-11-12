@@ -1,0 +1,143 @@
+---
+title: "Podium"
+description: "Describe what your agent should do in plain language and let Podium, Orato's guided builder, set up the assistant for you in a short chat."
+icon: "wand-magic-sparkles"
+tag: "BETA"
+---
+
+**Podium** is the fastest way to create an assistant. Instead of filling in every field yourself, you describe what you want in a chat and Podium asks a few short questions, learns about your business, and builds a ready-to-test assistant.
+
+Podium is the first item in the sidebar and opens with the prompt **"What should your agent do?"**
+
+<Note>
+  Podium is in **beta**. You can always switch to the full editor with **Build manually instead**, and every assistant Podium creates can be edited afterwards in [AI Assistants](/ai-assistant).
+</Note>
+
+<Frame>
+  ![Podium home with starter cards](/images/app/podium.jpg)
+</Frame>
+
+## Start a new agent
+
+You can begin in three ways:
+
+<CardGroup cols={3}>
+  <Card title="Describe it" icon="keyboard">
+    Type what the agent should do in the message box, for example `Call people who filled our property enquiry form and book a site visit`, then press **Enter**.
+  </Card>
+
+  <Card title="Pick a starter" icon="hand-pointer">
+    Click one of the four starter cards under the message box.
+  </Card>
+
+  <Card title="Paste your website" icon="globe">
+    Paste your site URL so Podium can read it and pick out facts about your business.
+  </Card>
+</CardGroup>
+
+### Starter cards
+
+| Starter | What it sets up |
+| --- | --- |
+| **Calls my leads** | An outbound agent that reaches out to people who filled a form, follows up, and helps book the next step |
+| **Answers my phone** | An inbound agent that handles incoming calls for your business |
+| **Talks on my website** | A web widget agent that chats with visitors on your site |
+| **Start from my website** | Paste a link and Podium learns your business from it first |
+
+Use the paperclip icon in the message box to attach a file, such as a brochure or price list, so Podium can use it as source material.
+
+## The guided conversation
+
+After your first message, Podium asks one question at a time. Most questions have quick-reply buttons, and you can always type your own answer or click **Skip**.
+
+<Steps>
+  <Step title="Confirm the goal">
+    Podium restates what the agent will do and sets the agent **Type** (for example **Calls people**) and **Goal** (for example **Book a visit or meeting**).
+  </Step>
+  <Step title="Share your website">
+    Paste your website so Podium can learn about your business. A progress card shows each stage:
+
+    - **Opened** your site
+    - **Found** the most useful pages (up to about 14)
+    - **Reading pages**
+    - **Picking out facts about your business**
+
+    Large sites can take up to a minute. Click **Skip, I'll tell you instead** to answer the questions yourself. Click **Show steps** on the finished card to review what was read.
+  </Step>
+  <Step title="Confirm your business name">
+    Podium suggests a business name (from your workspace or website). Click **Yes**, or click **No** and type the correct name.
+  </Step>
+  <Step title="Choose languages">
+    Select every language the agent should speak with customers: **English**, **Hindi**, **Bangla**, **Marathi**, **Tamil**, **Telugu**, or **More languages**. Click **Continue** when done.
+  </Step>
+  <Step title="Pick a voice">
+    Podium shows a short list of voices that suit your languages, each with gender and accent (for example **female · Indian**). The best match is tagged **Recommended**. Click the play button to hear a voice, then **Choose**. Click **See all voices** for the full list.
+  </Step>
+  <Step title="Name the agent">
+    Choose the name the agent introduces itself with on calls, such as **Priya**, **Ananya**, or **Meera**, or click **Other name** to type your own.
+  </Step>
+  <Step title="Decide on human transfer">
+    Answer whether the agent should transfer the call to a person when needed. If you say **Yes**, provide the number to transfer to. You can also add or change it later under [Advanced → Transfer to Human](/assistants/advanced#transfer-to-human).
+  </Step>
+  <Step title="Build the agent">
+    When Podium has everything it needs, it shows a ready card named after your agent, for example **Priya is ready**. Click the build button (for example **Build Priya**) to create the assistant.
+  </Step>
+</Steps>
+
+## The "Your agent" panel
+
+<Frame>
+  ![Podium conversation with the Your agent panel](/images/app/podium-chat.jpg)
+</Frame>
+
+The panel on the right updates live as you answer. It shows a progress bar (for example **2/5**, then **Almost ready**, then **Ready to build**) and the details collected so far:
+
+| Field | What it holds |
+| --- | --- |
+| **Name** | The name the agent uses on calls |
+| **Voice** | The selected voice, with a play button to preview it |
+| **Languages** | Languages the agent speaks |
+| **Goal** | What a successful conversation achieves |
+| **Business** | Your business name |
+| **Facts** | Business facts picked up from your website or your answers |
+| **Type** | Calls people, answers calls, or talks on your website |
+
+Anything still shows **Not set** until you answer the matching question.
+
+## Threads
+
+Every Podium conversation is saved as a **thread**. Click the panel icon at the top left of Podium to show the **Threads** list.
+
+- Click **New thread** to start another agent from scratch.
+- Click a thread to pick up where you left off. Threads are named after the agent and business, for example **Priya · Orato**.
+- Use the **...** menu on a thread to **Delete** it.
+
+## After Podium builds your agent
+
+The new assistant appears in [AI Assistants](/ai-assistant) with its prompt, voice, languages, and settings filled in. From there:
+
+<CardGroup cols={2}>
+  <Card title="Test it" icon="play" href="/ai-assistant#test-your-assistant">
+    Use **Test agent** to talk or chat with it in your browser.
+  </Card>
+
+  <Card title="Fine-tune it" icon="sliders" href="/assistants/prompt">
+    Edit the prompt, add variables, or change the AI model.
+  </Card>
+
+  <Card title="Give it a number" icon="hashtag" href="/phone-numbers">
+    Set an outbound caller ID or connect an inbound number.
+  </Card>
+
+  <Card title="Launch a campaign" icon="bullhorn" href="/campaigns">
+    Call a lead list with your new agent.
+  </Card>
+</CardGroup>
+
+<Tip>
+  Podium gets the basics right in a couple of minutes. For high-volume campaigns, open the assistant afterwards and tighten the instructions with the [Prompting guide](/prompting-guide).
+</Tip>
+
+## Build manually instead
+
+Prefer to set everything yourself? Click **Build manually instead** under the message box to open the full assistant editor. See [Create an assistant](/ai-assistant#create-an-assistant).

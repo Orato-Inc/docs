@@ -7,8 +7,24 @@ icon: "calendar-check"
 The **Meetings** page (Meeting Scheduler) keeps track of meetings with your leads, such as site visits, demos, and consultations.
 
 <Frame>
-  ![Meeting Scheduler](/images/app/meetings.png)
+  ![Meeting Scheduler](/images/app/meetings.jpg)
 </Frame>
+
+## The Meetings page
+
+| Card | Meaning |
+| --- | --- |
+| **Total Meetings** | Every meeting |
+| **Scheduled** | Booked but not yet confirmed |
+| **Confirmed** | Confirmed with the lead |
+| **Completed** | Meetings that have taken place |
+
+Switch between **List** and **Calendar** views. Search meetings, or filter by:
+
+- **All Status**: Scheduled, Confirmed, Completed, Cancelled
+- **All Sources**: **App Meetings** (created in Orato) or **Calendar Events** (synced from your calendar)
+
+Each row shows the **Meeting details** (title, date, time and time zone, location), **Lead**, **Type**, **Duration**, **Attendees**, and **Status**.
 
 ## Connect Google Calendar
 
@@ -25,7 +41,7 @@ Connecting your calendar lets Orato:
     Click **Meetings** in the sidebar.
   </Step>
   <Step title="Connect">
-    Click **Connect Google Calendar** and sign in with the Google account you use for meetings.
+    Click **Connect Calendar** and sign in with the Google account you use for meetings.
   </Step>
 </Steps>
 
@@ -33,10 +49,10 @@ You can skip this and connect later from settings or the [Integrations](/integra
 
 ## Create a meeting manually
 
-Click **Create meeting manually** (or the create button once you have meetings).
+Click **\+ Schedule** to open **Schedule New Meeting**.
 
 <Frame>
-  ![Schedule New Meeting dialog](/images/app/meetings-create.png)
+  ![Schedule New Meeting dialog](/images/app/meetings-create.jpg)
 </Frame>
 
 | Field | Required | Notes |
@@ -47,12 +63,12 @@ Click **Create meeting manually** (or the create button once you have meetings).
 | **Date & Time** | Yes | |
 | **Duration (minutes)** | Yes | Defaults to 60 |
 | **Location** | No | Defaults to "To be confirmed" |
-| **Meeting Type** | Yes | For example **Consultation** |
+| **Meeting Type** | Yes | **Consultation** (default), **Property Viewing**, **Contract Signing**, or **General** |
 
 Click **Schedule Meeting** to save.
 
 <Tip>
-  Today's meetings also appear in the **Today's schedule** panel on the [Dashboard](/dashboard).
+  Turn on **New meetings booked** and **Meeting booking failed** in the [Slack integration](/integrations/slack) to hear about bookings as they happen.
 </Tip>
 
 ## Book meetings from calls
@@ -63,4 +79,4 @@ Tell your assistant when to propose a meeting in its instructions, for example:
 If the lead is qualified, offer a site visit this week and confirm a day and time that suits them.
 ```
 
-Then review qualified calls on the [Calls](/calls) page and schedule the meeting here, or let your team follow up.
+Then review qualified calls in [Logs](/calls) (the **Call summary** usually records the agreed time) and schedule the meeting here, or let your team follow up.

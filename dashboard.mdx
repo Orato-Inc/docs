@@ -1,29 +1,40 @@
 ---
-title: "Dashboard"
-description: "A real-time overview of your calls, leads, campaigns, assistant performance, and spend."
-icon: "gauge"
+title: "Analytics"
+description: "A live overview of your leads, calls, conversion, AI assistant performance, and usage cost."
+icon: "chart-line"
 ---
 
-The dashboard is the first page you see after logging in. It updates live, as shown by the **Live** indicator in the top right.
+**Analytics** gives you calls, conversion, and usage at a glance. Click **Analytics** in the sidebar. The page updates live, as shown by the **Live · synced just now** indicator.
 
 <Frame>
-  ![Orato dashboard](/images/app/dashboard.png)
+  ![Analytics page](/images/app/analytics.jpg)
 </Frame>
 
 ## Headline metrics
 
 | Metric | What it shows |
 | --- | --- |
-| **Total Leads** | All leads, with how many are new and hot |
-| **Calls Today** | Calls placed today, completed count, and average duration |
-| **Lead Conversion** | Share of leads that became qualified |
+| **Total Leads** | All leads across your lists, with how many are new |
+| **Calls Today** | Calls placed today, with the completed count and average duration |
+| **Lead Conversion** | Share of leads that became qualified, with the number of qualified leads |
 | **Inbound Answer Rate** | Share of today's inbound calls that were answered |
-| **Avg Response Time** | How quickly the AI gives its first response |
-| **AI Handle Rate** | Share of calls handled by AI without escalation |
+| **Avg Response Time** | How quickly the AI gives its first response, in milliseconds |
+| **AI Handle Rate** | Share of calls handled by AI without escalation to a human |
+
+Each card has a small trend line so you can see the direction at a glance.
 
 ## Call activity
 
-A chart of total, completed, connected, inbound, and outbound calls, plus billable minutes. Change the time range with the dropdown (for example **Last 7 days**).
+A chart of your call volume over time. Choose the period with the dropdown (for example **Last 7 days**). Above the chart, totals for the period show:
+
+| Total | Meaning |
+| --- | --- |
+| **Total calls** | Every call in the period |
+| **Completed** | Calls that finished normally |
+| **Connected** | Calls that were answered |
+| **Inbound** | Calls your assistants received |
+| **Outbound** | Calls your assistants placed |
+| **Billable min** | Minutes you were charged for |
 
 ## AI assistant performance
 
@@ -34,29 +45,31 @@ A chart of total, completed, connected, inbound, and outbound calls, plus billab
 | **Avg AI Duration** | Average length of AI-handled conversations |
 | **Active / Total** | Active assistants out of all assistants |
 | **Top escalation reason** | The most common reason calls are escalated |
-| **Inbound / outbound bots** | How many assistants of each role you have |
+| **Inbound / outbound bots** | How many assistants of each role you have, for example **1 in · 17 out** |
 
 ## Call usage statistics
 
-**Connection Rate**, **Connected Calls**, **Billable Minutes** (with estimated minutes remaining), and **Usage cost (USD)** for the current month.
-
-## Outcomes
-
-- **Inbound outcomes**: Answered by AI, Escalated to Human, Missed, Voicemail Left, Callback Requested.
-- **Outbound outcomes**: Connected, No Answer, Callback, Not Interested, Qualified.
-
-## More panels
-
-| Panel | What it shows |
+| Metric | Meaning |
 | --- | --- |
-| **Action required** | Items that need your attention. Shows **All caught up!** when there are none. |
-| **Call performance** | Completed, inbound, successful, and total calls over time |
-| **Lead sources** | Where your leads came from |
-| **Quick actions** | Shortcuts to **Add New Lead**, **Create Campaign**, and **Test Assistant** |
-| **Today's schedule** | Meetings scheduled for today |
-| **AI assistants overview** | Total, active, inbound, and outbound assistants |
-| **Recent activity** | Latest events in your workspace |
+| **Connection Rate** | Share of calls that connected, for example **237 / 330 calls** |
+| **Connected Calls** | All-time count of connected calls |
+| **Billable Minutes** | Minutes billed, with an estimate of the minutes your balance still covers |
+| **Usage cost (USD)** | Spend this month, with the average cost per billable minute |
 
 <Tip>
-  New to Orato? Click the tour button in the top bar for a guided walkthrough of the dashboard.
+  Want a deeper look at one assistant? Open **AI Assistants**, click the **...** menu on its card, and choose **Analytics**. See [Assistant analytics](/ai-assistant#assistant-analytics).
+</Tip>
+
+## Other places to track performance
+
+| To see... | Go to |
+| --- | --- |
+| Every call with transcript and recording | [Logs](/calls) |
+| Progress and cost of one campaign | [Campaign details](/campaigns#campaign-details) |
+| Performance of each phone number | [Phone number details](/phone-numbers#number-details-and-performance) |
+| Calls your team dialled by hand | [Manual calls dashboard](/manual-calls#manual-calls-dashboard) |
+| Who changed what | [Activity log](/activity-log) |
+
+<Tip>
+  New to Orato? Click the compass icon (**Take a tour**) in the top bar for a guided walkthrough of the app.
 </Tip>

@@ -7,7 +7,7 @@ icon: "hashtag"
 Your assistants need a phone number to make campaign calls and to receive inbound calls. Numbers are bought from your organization wallet.
 
 <Frame>
-  ![Phone numbers page](/images/app/phone-numbers.png)
+  ![Phone numbers page](/images/app/phone-numbers.jpg)
 </Frame>
 
 ## Overview stats
@@ -19,9 +19,80 @@ Your assistants need a phone number to make campaign calls and to receive inboun
 | **Best caller ID** | Your best-performing number |
 | **Wallet balance** | Funds available. Click **Add funds** to top up. |
 
+## My numbers
+
+The **My numbers** tab lists every number you own with its **Location**, **Country**, **Pickup** rate, **Health**, and **Billing** status. Switch the period for the pickup figures with **7 days**, **30 days**, or **90 days**.
+
+| Column | Meaning |
+| --- | --- |
+| **Pickup** | Share of outbound calls from this number that were answered. Shows **Low data** until there are enough calls. |
+| **Health** | How the number is performing as a caller ID. Shows **Low data** for new or rarely used numbers. |
+| **Billing** | **Active** while the monthly rental is paid |
+
+Each row has two actions:
+
+- **Details** (or click the row): open billing, inbound setup, and performance metrics.
+- **Release**: give up the number. It stops working for your assistants and you're no longer billed for it.
+
+<Warning>
+  Releasing a number can't be undone, and you may not be able to buy the same number again. Remove it from any assistant first.
+</Warning>
+
+## Number details and performance
+
+<Frame>
+  ![Number details and 30-day performance](/images/app/phone-number-details.jpg)
+</Frame>
+
+Click **Details** to open the number's panel.
+
+### Number details
+
+| Field | Meaning |
+| --- | --- |
+| **Location** and **Country** | Where the number is registered |
+| **Monthly cost** | The rental price, for example **\$3.00/mo** |
+| **Renews** | Next renewal date and days left |
+| **Status** | For example **active** |
+| **Inbound assistant** | The assistant that answers calls to this number, or **Not configured** |
+| **Outbound caller for** | Every assistant using this number as its caller ID |
+
+### Performance (30 days)
+
+A badge compares the period with the prior week (for example **+50.0% vs prior week**).
+
+**Outbound (caller ID)**
+
+| Metric | Meaning |
+| --- | --- |
+| **Pickup rate** | Answered calls with at least 30 seconds of talk time, or calls marked answered |
+| **Dial attempts** | Outbound calls placed from this number |
+| **Connection rate** | Share of dials that connected |
+| **Qualified rate** | Share of connected calls marked **Qualified** |
+| **No answer** and **Voicemail** | Share of dials that went unanswered or to voicemail |
+| **Avg talk time** | Average connected call length |
+| **Cost per contact** | Average cost for each person reached |
+
+**Inbound (DID)**
+
+| Metric | Meaning |
+| --- | --- |
+| **Answer rate** | Share of inbound calls answered |
+| **Inbound calls** | Calls received on this number |
+| **Missed / no answer** | Share of inbound calls not answered |
+| **Escalation rate** | Share of inbound calls transferred to a human |
+
+<Note>
+  Rates need about 50 or more outbound dials for high confidence. List quality and the script still affect results when you reuse a number on another assistant.
+</Note>
+
+## Quick view from the top bar
+
+The **numbers** button in the top bar (for example **2 numbers**) opens **Your phone numbers**: each number with its status, purchase date, renewal date, location, and whether an inbound agent is configured. Click the copy icon to copy a number, or **Manage numbers** to open this page.
+
 ## Buy a US number
 
-US numbers are available instantly.
+US numbers are available instantly, with prices shown on each number (for example **\$1.80/mo**).
 
 <Steps>
   <Step title="Open Buy a number">
@@ -31,11 +102,11 @@ US numbers are available instantly.
     Available numbers are listed with their location and monthly price.
 
     <Frame>
-      ![Available US numbers](/images/app/phone-buy-us.png)
+      ![Available US numbers](/images/app/phone-buy-us.jpg)
     </Frame>
   </Step>
   <Step title="Click Buy">
-    The monthly price is paid from your wallet and the number appears under **My numbers**.
+    The monthly price is paid from your wallet and the number appears under **My numbers**. Numbers renew monthly from your wallet.
   </Step>
 </Steps>
 
@@ -48,14 +119,14 @@ Indian numbers require business verification first.
     On the **Buy a number** tab, select **India**. The **India compliance** form appears.
 
     <Frame>
-      ![India compliance form](/images/app/phone-buy-india.png)
+      ![India compliance form](/images/app/phone-buy-india.jpg)
     </Frame>
   </Step>
   <Step title="Submit your company details">
     Enter your **Company legal name**, **GSTIN**, and optionally your **CIN**, then click **Submit for verification**.
   </Step>
   <Step title="Wait for approval">
-    The Orato team reviews requests within 2 to 3 business days. After approval you can browse and buy Indian numbers.
+    The Orato team reviews requests within 2 to 3 business days. After approval, the **India compliance** card shows **Approved**, and available Indian numbers are listed with their location and monthly price (for example **Bangalore, \$3.00**). Click **Buy** on the one you want.
   </Step>
 </Steps>
 
@@ -65,6 +136,9 @@ Indian numbers require business verification first.
 | --- | --- |
 | Make outbound calls | Set the number as **Outbound caller ID** on an Outbound assistant's [Settings](/assistants/settings) tab |
 | Answer inbound calls | Set it as **Inbound phone number** on an Inbound assistant's Settings tab |
+| Call leads yourself | Choose it under **Calling from** in the [manual calls](/manual-calls) dialer |
+
+One number can be the caller ID for many outbound assistants at once.
 
 <Note>
   You can test any assistant in the browser without a number.

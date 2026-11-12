@@ -1,55 +1,116 @@
 ---
-title: "Calls"
-description: "Monitor call activity, review call details, and analyze performance across inbound and outbound calls."
-icon: "phone"
+title: "Logs and call history"
+description: "Every AI call, conversation, and team action in one place. Filter calls, read transcripts and summaries, play or download recordings, and export results."
+icon: "file-lines"
+sidebarTitle: "Logs"
 ---
 
-The **Calls** page (Call Management) lists every call your assistants make or receive.
+**Logs** brings together everything that happens in your workspace. Click **Logs** in the sidebar. The page has three tabs:
 
-<Frame>
-  ![Call Management page](/images/app/calls.png)
-</Frame>
+| Tab | What it shows |
+| --- | --- |
+| **Calls** | Every inbound and outbound AI call, with status, outcome, transcript, and recording |
+| **Conversations** | Every voice and chat interaction, including website widget sessions. See [Conversations](/conversations). |
+| **Activity** | What each team member changed and when. See [Activity log](/activity-log). |
+
+<Note>
+  Calls your team places by hand from the browser dialer are listed under [Manual calls](/manual-calls), not here.
+</Note>
 
 ## Summary cards
 
+At the top right of **Logs**:
+
 | Card | Meaning |
 | --- | --- |
-| **Total Calls** | All calls, with change versus last week |
-| **Completed** | Calls that finished normally, with change versus last week |
-| **In Progress** | Calls happening now |
-| **Failed** | Calls that couldn't connect or ended with an error |
+| **Calls: Total** | All AI calls |
+| **Calls: Completed** | Calls that finished normally |
+| **Active: In progress** | Calls happening right now |
+| **Failed: Count** | Calls that couldn't connect or ended with an error |
 
-## Find calls
+## The Calls tab
 
-Use the toolbar to narrow the list:
+<Frame>
+  ![Logs page, Calls tab](/images/app/logs-calls.jpg)
+</Frame>
 
-- **Search** by call, lead, or number
-- **All status**: filter by call status
-- **All direction**: inbound or outbound
-- **All outcomes**: filter by outcome, such as Qualified or Not Interested
-- **Date range**: pick a start and end date
+Each row shows:
 
-Each row shows **Call details**, **Lead**, **Status**, **Duration**, **Outcome**, and **Date & time**. Change the page size at the bottom of the table.
+| Column | Meaning |
+| --- | --- |
+| **Call details** | Direction (**Outbound call** or **Inbound call**) and a short call ID |
+| **Lead** | Name and number, with a **View lead** link |
+| **Status** | Completed, In progress, No answer, or Failed |
+| **Duration** | Length of the call |
+| **Outcome** | The result, such as **Qualified** or **Not interested** |
+| **Date & time** | When the call started |
+
+### Find calls
+
+- **Search** by call, lead, or number.
+- **All status**: Completed, In progress, No answer, Failed.
+- **All direction**: Inbound or Outbound.
+- **All outcomes**: Qualified, Callback, Not interested, No answer, Voicemail, Transferred, Failed.
+- **Date range**: pick a start and end date.
+
+Change the page size (10, 20, 50, or 100 per page) at the bottom of the table.
+
+## Call outcomes
+
+| Outcome | Meaning |
+| --- | --- |
+| **Qualified** | The lead met the qualification criteria in your instructions |
+| **Callback** | The lead asked to be called back |
+| **Not interested** | The lead declined |
+| **No answer** | The call wasn't picked up |
+| **Voicemail** | The call reached voicemail |
+| **Transferred** | The assistant handed the caller to a human |
+| **Failed** | The call couldn't connect or ended with an error |
+
+## Review a call
+
+<Frame>
+  ![Call details with transcript and summary](/images/app/call-transcript.jpg)
+</Frame>
+
+Click the eye icon at the end of a row to open the call menu:
+
+| Action | What it does |
+| --- | --- |
+| **Transcript & summary** | Opens the full call record |
+| **Play recording** | Plays the call audio in the browser |
+| **View details** | Shows the call's technical details |
+| **Download recording** | Saves the recording as an audio file |
+
+### Transcript & summary
+
+The **Call Transcript & Summary** window has three parts:
+
+- **Lead information**: name, phone number, call type (inbound or outbound), duration, outcome, and date and time.
+- **Call summary**: an AI-written summary of what happened and the agreed next steps.
+- **Conversation transcript**: every turn, labelled **AI Assistant** or **Customer**, in the language spoken on the call.
+
+Use the search box to find a word in the transcript or summary. Each part has a **Copy** button, and **Copy All** copies the whole record, which is handy for pasting into your CRM or a ticket.
+
+<Info>
+  Recordings are available only when **Enable recording** is on for the assistant. See [Advanced](/assistants/advanced#enable-recording).
+</Info>
 
 ## Export
 
-Click **Export** to download the filtered list, for example to share results or import them into another tool.
+Click **Export** to download the filtered call list, for example to share results or import them into another tool.
 
 ## Make a call
 
-Click **Make call** to call a single lead with an outbound assistant. See [Outbound calls](/calls/outbound).
-
-<Frame>
-  ![Make Outbound Call dialog](/images/app/calls-make-call.png)
-</Frame>
+Click **Make call** to have an AI assistant call a single lead right now. See [Outbound calls](/calls/outbound#call-a-single-lead).
 
 ## Related
 
 <CardGroup cols={2}>
   <Card title="Conversations" icon="messages" href="/conversations">
-    Summaries and billing for every voice and chat interaction.
+    Voice and chat interactions with summaries and billing.
   </Card>
-  <Card title="Dashboard" icon="gauge" href="/dashboard">
+  <Card title="Analytics" icon="chart-line" href="/dashboard">
     Outcomes and performance at a glance.
   </Card>
 </CardGroup>

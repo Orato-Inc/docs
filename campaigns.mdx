@@ -1,83 +1,168 @@
 ---
 title: "Campaigns"
-description: "Call every lead in a batch automatically with an outbound assistant, immediately or on a schedule, and track progress and results."
+description: "Call every lead in a list with an outbound assistant. Set up a campaign in three steps, choose when it starts and how many lines it uses, and track progress, outcomes, and cost."
 icon: "bullhorn"
 ---
 
-A campaign connects a lead batch to an outbound assistant and calls each lead for you.
+A campaign connects a lead list to an outbound assistant and calls each lead for you.
 
 <Frame>
-  ![Campaigns page](/images/app/campaigns.png)
+  ![Campaigns page](/images/app/campaigns.jpg)
 </Frame>
 
 ## Before you start
 
 <Check>An assistant with the **Outbound** role. See [Settings](/assistants/settings#role).</Check>
 <Check>An **Outbound caller ID** set on that assistant. See [Phone numbers](/phone-numbers).</Check>
-<Check>A lead batch. See [Leads](/leads).</Check>
+<Check>A lead file or an existing lead list. See [Leads](/leads).</Check>
 <Check>Enough wallet balance. See [Billing and credits](/account/billing).</Check>
 
 ## Create a campaign
 
-<Steps>
-  <Step title="Click Create campaign">
-    Go to **Campaigns** and click **+ Create campaign**.
+Go to **Campaigns** and click **\+ Create campaign**. You can also click **Start campaign** on a lead list, or **Create campaign** in an assistant's **...** menu. The **New campaign** wizard has three steps.
 
-    <Frame>
-      ![Create New Campaign dialog](/images/app/campaigns-create.png)
-    </Frame>
+### Step 1: Agent
+
+<Frame>
+  ![Create campaign, Agent step](/images/app/campaigns-new.jpg)
+</Frame>
+
+<Steps>
+  <Step title="Name the campaign">
+    Enter a **Campaign name**, for example `October premium reminders`.
   </Step>
-  <Step title="Campaign details">
-    Enter a **Campaign Name**, pick the **Lead Batch**, and optionally describe the campaign's purpose and goals.
+  <Step title="Choose the agent">
+    Under **Which agent should make the calls?**, pick an outbound assistant. Each one shows its languages, for example **Hindi + English · Outbound**. Use **Search agents** to filter, or click **\+ Create a new agent**.
   </Step>
-  <Step title="Select the assistant">
-    Search for and choose the AI assistant that will make the calls.
-  </Step>
-  <Step title="Set the call rate">
-    Enter the **Call rate (calls per minute)**. Orato limits outbound cadence to 1 to 2 calls per minute for cost and carrier compliance.
-  </Step>
-  <Step title="Schedule">
-    Choose **Start Immediately** or **Schedule for Later** and pick a start time.
-  </Step>
-  <Step title="Create">
-    Click **Create Campaign**.
+  <Step title="Check the required columns">
+    **Your file will need these columns** lists what the agent needs: always **Name** and **Phone**, plus any custom [variables](/assistants/variables) the agent uses (for example **Policy number** or **Due date**). Click **Download a sample file** for a ready-made template.
   </Step>
 </Steps>
 
-## Monitor campaigns
+Click **Next: upload file**.
 
-The Campaigns page shows:
+### Step 2: Lead file
+
+<Frame>
+  ![Create campaign, Lead file step with column matching](/images/app/campaigns-columns.jpg)
+</Frame>
+
+Either upload a new file or reuse a list:
+
+- **Upload**: drag a CSV or Excel file (up to 5 MB) onto **Drop your lead file here**, or click **Choose file**. Under **Match your columns**, choose what each column is used as: **Phone** (required), **Name**, one of the agent's variables, or **Don't use**. If the file has no column for one of the agent's variables, the wizard shows how many details weren't found in your file. For each one, either **match it to a column** or **type one value for everyone** on the list. Set the country for numbers without a code, then click **Import list** to save it as a new lead list.
+- **Reuse**: under **Or use a list you uploaded before**, pick a list, for example **Indian Real Estate · 418 leads**.
+
+Click **Next: review**.
+
+### Step 3: Review and launch
+
+<Frame>
+  ![Create campaign, Review step](/images/app/campaigns-review.jpg)
+</Frame>
+
+| Setting | What it does |
+| --- | --- |
+| **Opening preview** | Shows how the agent will start the call. If the first message is blank, the agent writes its own greeting for each call. |
+| **Skip leads called in the last N days** | On by default (30 days). Leaves out anyone already called recently so you don't call them twice. Untick it to call everyone. |
+| **When should calls start?** | **Now**, or **Pick a date and time** to schedule the campaign |
+| **Lines for this campaign** | Under **More settings**: **All available**, **Up to 1**, **Up to 2**, and so on. Limits how many calls this campaign makes at the same time. |
+
+The **Summary** on the right shows the campaign name, agent, file, how many leads will be **called**, and how many are **skipped**. If every lead is skipped, Orato tells you so and **Launch campaign** stays disabled.
+
+Click **Launch campaign**. Use **Back to file** to change the list or **Exit to campaigns** to leave without launching.
+
+<Info>
+  Lines are shared. Your organization's call lines are used by campaigns, inbound calls, and manual calls together. Add more under [Call concurrency](/account/billing#call-concurrency).
+</Info>
+
+## The Campaigns page
 
 | Stat | Meaning |
 | --- | --- |
-| **Total campaigns** | All campaigns you've created |
-| **Active** | Campaigns currently running |
-| **Total calls** | Calls placed across all campaigns |
-| **Qualified leads** | Leads marked qualified from campaign outcomes |
+| **Campaigns: Total** | All campaigns you've created |
+| **Campaigns: Active** | Campaigns running now |
+| **Calls: Total** | Calls placed across all campaigns |
+| **Leads: Qualified** | Leads marked qualified from campaign outcomes |
 
-Each row shows the campaign's **Status**, **Progress**, **Start Time**, **Results**, and **Created** date, with actions to manage it. Filter by status or search by name.
+Each row shows the campaign and its list, **Status**, **Progress** (for example **108/418**), **Start time**, **Results**, and **Created** date. Search by name or filter by status.
 
-Individual calls appear on the [Calls](/calls) page, and outcomes roll up to the [Dashboard](/dashboard).
+### Campaign statuses
+
+| Status | Meaning |
+| --- | --- |
+| **Draft** | Saved but not launched |
+| **Scheduled** | Waiting for its start time |
+| **Active** | Calling now |
+| **Paused** | Stopped for now; resume any time |
+| **Completed** | Every lead was processed |
+| **Cancelled** | Stopped for good |
+
+### Results column
+
+Colored counters summarize outcomes for each campaign: qualified, no answer, callbacks, not interested, and failed calls.
+
+### Row actions
+
+| Icon | Action |
+| --- | --- |
+| Eye | Open campaign details |
+| Play | Start or resume the campaign |
+| Pencil | Edit the campaign (available while it isn't finished) |
+| Restart | Run the campaign again |
+| Trash | Delete the campaign |
+
+## Campaign details
+
+<Frame>
+  ![Campaign details page](/images/app/campaign-details.jpg)
+</Frame>
+
+Click the eye icon to open a campaign. The header shows the name, status, lead list, direction, and assistant, with **Edit**, **Restart**, and **Pause** or **Resume** buttons.
+
+### Metrics
+
+| Metric | Meaning |
+| --- | --- |
+| **Progress** | Share of leads processed, for example **108 / 418** |
+| **Total calls** | Calls placed, with how many in the last 24 hours |
+| **Contact rate** | Answered calls out of dialed calls |
+| **Qualification rate** | Qualified leads out of answered calls |
+| **Avg call duration** | Across answered calls |
+| **Cost to date** | Spend so far, with the cost per call |
+
+### Panels
+
+- **Call outcomes**: Qualified, Not interested, and Callbacks as a share of answered calls, and No answer and Failed as a share of dialed calls.
+- **Campaign info**: status, assistant, lines, start time, **Remaining leads**, and **Est. completion**.
+- **Hourly performance**: calls by hour of day, with your **Peak hours**.
+- **Cost breakdown**: telephony, AI processing, total spent, balance remaining, **Projected total** to finish the campaign, and cost per call.
+
+<Tip>
+  Check **Projected total** against **Balance remaining** before resuming a large campaign, and [top up](/account/billing#add-funds) if needed.
+</Tip>
 
 ## Call outcomes
 
-Outbound calls are grouped into these outcomes:
-
 | Outcome | Meaning |
 | --- | --- |
-| **Connected** | The lead answered |
-| **No Answer** | The call wasn't picked up |
-| **Callback** | The lead asked to be called back |
-| **Not Interested** | The lead declined |
 | **Qualified** | The lead met your qualification criteria |
+| **Callback** | The lead asked to be called back |
+| **Not interested** | The lead declined |
+| **No answer** | The call wasn't picked up |
+| **Voicemail** | The call reached voicemail |
+| **Transferred** | The assistant handed the caller to a human |
+| **Failed** | The call couldn't connect |
 
 <Tip>
   Tell your assistant what "qualified" means in its instructions, for example `A lead is qualified if they plan to buy within 3 months.` Clear criteria give you cleaner outcome data.
 </Tip>
 
+Individual calls, with transcripts and recordings, appear in [Logs](/calls).
+
 ## Best practices
 
-- **Test first.** Run a small batch of internal numbers before calling real leads.
-- **Call at sensible hours** in your leads' time zone, and respect do-not-call requests.
-- **Keep batches focused.** One audience and one goal per campaign makes results easier to read.
-- **Review conversations** from the first calls and refine the prompt before scaling up.
+- **Test first.** Run a small list of internal numbers before calling real leads.
+- **Keep "Skip leads called" on** to avoid calling the same person twice in a short time.
+- **Call at sensible hours** in your leads' time zone, and respect do-not-call requests. Use **Hourly performance** to find when people answer.
+- **Keep lists focused.** One audience and one goal per campaign makes results easier to read.
+- **Review the first calls** in [Logs](/calls) and refine the prompt before scaling up.

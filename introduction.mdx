@@ -8,10 +8,12 @@ icon: "archway"
 
 Orato is a voice AI platform for businesses that sell and support customers over the phone. You build **AI Assistants**: voice agents that hold natural, real-time conversations on your behalf. Each assistant can call your leads, answer your business number, or chat with visitors on your website.
 
-Around the assistants, Orato gives you a lightweight CRM: lead batches, outbound campaigns, call logs, conversation summaries, meetings, and a live dashboard.
+Around the assistants, Orato gives you a lightweight CRM: lead lists, outbound campaigns, a browser dialer for your team, call logs with transcripts and recordings, meetings, and live analytics.
 
-<Frame caption="The Orato dashboard">
-  ![Orato dashboard](/images/app/dashboard.png)
+The quickest way to start is **Podium**: describe what your agent should do, answer a few questions, and Orato builds it for you.
+
+<Frame caption="Orato analytics">
+  ![Orato analytics](/images/app/analytics.jpg)
 </Frame>
 
 ## What you can build
@@ -28,6 +30,12 @@ Around the assistants, Orato gives you a lightweight CRM: lead batches, outbound
   </Card>
   <Card title="Meeting booking and follow-up" icon="calendar-check" href="/meetings">
     Schedule meetings with leads and keep them in sync with Google Calendar.
+  </Card>
+  <Card title="Personalized calls at scale" icon="brackets-curly" href="/assistants/variables">
+    Use variables so each lead hears their own details, such as a policy number or due date.
+  </Card>
+  <Card title="Human calling from the browser" icon="headset" href="/manual-calls">
+    Let your team dial leads, record outcomes, and track performance without leaving Orato.
   </Card>
 </CardGroup>
 
@@ -51,19 +59,24 @@ Read [Platform concepts](/platform) for a deeper look at each stage.
 
 ## Platform overview
 
+The sidebar is split into **Main** and **Operations**:
+
 | Section | What it does |
 | --- | --- |
-| **Dashboard** | Live overview of leads, calls, outcomes, assistant performance, and spend |
-| **Leads** | Organize contacts into batches you can target with campaigns |
-| **Calls** | Monitor every call with status, direction, duration, and outcome |
-| **Conversations** | Review voice and chat interactions with summaries and billing details |
-| **Phone Numbers** | Buy US and Indian numbers for caller ID and inbound calls |
-| **Campaigns** | Run outbound calling across a lead batch |
-| **Integrations** | Connect ticketing, calendar, messaging, and notification tools |
+| **Podium** (beta) | Build an assistant by describing it in a chat |
+| **Analytics** | Live overview of leads, calls, conversion, assistant performance, and usage cost |
+| **Leads** | Organize contacts into lists you can call with campaigns, single AI calls, or the dialer |
+| **Logs** | Every call, conversation, and team action, with transcripts, summaries, and recordings |
+| **Manual Calls** | Dial leads from the browser, set outcomes, and see a calling dashboard |
+| **Phone Numbers** | Buy US and Indian numbers and track each number's performance |
+| **Campaigns** | Run outbound calling across a lead list |
+| **Integrations** | Connect ticketing, CRM, calendar, messaging, and notification tools |
 | **Meetings** | Schedule and track client meetings |
-| **AI Assistants** | Create and configure your voice agents |
+| **AI Assistants** | Create, test, and analyze your voice agents |
 | **Knowledge Base** | Upload documents or import websites for your assistants to reference |
 | **Developer** | Create API keys and install the website widget |
+
+The top bar shows your phone numbers, your wallet balance (click **\+** to add funds), and a **Take a tour** button. Your account menu, with **Settings**, **Documentation**, **Support**, and **Dark mode**, is at the bottom of the sidebar.
 
 ## Supported providers
 
@@ -86,6 +99,9 @@ See [Providers](/providers) for the models available in each.
 <CardGroup cols={2}>
   <Card title="Quick start" icon="rocket" href="/quick-start">
     Build your first assistant and test it in the browser.
+  </Card>
+  <Card title="Podium" icon="wand-magic-sparkles" href="/podium">
+    Describe your agent and let Orato set it up.
   </Card>
   <Card title="Platform concepts" icon="lightbulb" href="/platform">
     Understand assistants, roles, costs, and key terms.

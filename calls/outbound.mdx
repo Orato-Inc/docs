@@ -1,15 +1,16 @@
 ---
 title: "Outbound calls"
-description: "Have your assistant call a single lead on demand, or call a whole batch with a campaign."
+description: "Have an AI assistant call a single lead on demand, call a whole lead list with a campaign, or dial leads yourself from the browser."
 icon: "phone-arrow-up-right"
 ---
 
-Outbound calls are made by assistants with the **Outbound** role. There are two ways to start them.
+AI outbound calls are made by assistants with the **Outbound** role. There are three ways to call leads:
 
 | Method | Use it for |
 | --- | --- |
-| **Make call** on the Calls page | One lead, right now: a follow-up, a test, or a hot lead |
-| **Campaigns** | Every lead in a batch, at a controlled call rate |
+| **Make call** in Logs, or **AI call** on a lead | One lead, right now: a follow-up, a test, or a hot lead |
+| **Campaigns** | Every lead in a list, using the call lines you allow |
+| **Manual calls** | A person on your team dials from the browser, no AI involved. See [Manual calls](/manual-calls). |
 
 ## Setup
 
@@ -28,37 +29,42 @@ Outbound calls are made by assistants with the **Outbound** role. There are two 
     ```
   </Step>
   <Step title="Add leads">
-    Create a [lead batch](/leads) with names and phone numbers.
+    Upload a [lead list](/leads) with names and phone numbers.
   </Step>
 </Steps>
 
 ## Call a single lead
 
+You can start a single call from two places:
+
+- **Logs → Calls → Make call**, then search for the lead.
+- **Leads**: open a list, click **...** on a lead, and choose **AI call** (or click **AI Call** in the lead's details). The lead is selected for you.
+
 <Steps>
-  <Step title="Open Calls">
-    Click **Calls** in the sidebar, then **Make call**.
+  <Step title="Open Make Outbound Call">
+    Click **Logs** in the sidebar, stay on the **Calls** tab, and click **Make call**.
 
     <Frame>
-      ![Make Outbound Call dialog](/images/app/calls-make-call.png)
+      ![Make Outbound Call dialog](/images/app/calls-make-call.jpg)
     </Frame>
   </Step>
   <Step title="Select the lead">
-    Type a name or phone number to search your leads.
+    Under **Select Lead to Call**, type a name or phone number to search your leads.
   </Step>
   <Step title="Select the assistant">
-    Choose the AI assistant for this call.
+    Under **Select AI Assistant**, choose the outbound assistant for this call. A green card confirms who you're calling, with their phone and status.
   </Step>
   <Step title="Initiate">
-    Click **Initiate Call**. The call is logged and tracked automatically on the Calls page.
+    Click **Initiate Call**. The call is placed through your assistant's caller ID and logged automatically in [Logs](/calls).
   </Step>
 </Steps>
 
-## Call a batch
+## Call a whole list
 
-Use a [campaign](/campaigns) to call every lead in a batch, immediately or on a schedule.
+Use a [campaign](/campaigns) to call every lead in a list, immediately or at a scheduled time.
 
 ## After the call
 
-- See status, duration, and outcome on [Calls](/calls).
-- Read the summary and billing on [Conversations](/conversations).
-- Schedule a follow-up on [Meetings](/meetings).
+- See status, duration, and outcome in [Logs](/calls), and open **Transcript & summary** or play the recording.
+- Read the summary and billing in [Conversations](/conversations).
+- Schedule a follow-up on [Meetings](/meetings), or call the lead back yourself with [Manual calls](/manual-calls).

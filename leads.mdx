@@ -1,96 +1,158 @@
 ---
 title: "Leads"
-description: "Organize contacts into lead batches, manually or from a CSV or Excel file, so you can target them with campaigns."
+description: "Organize contacts into lead lists by uploading a CSV or Excel file or adding them one by one, then call them with campaigns, single AI calls, or the manual dialer."
 icon: "users"
 ---
 
-Leads are the people your assistants call. Orato groups them into **lead batches**, and each campaign calls one batch.
+Leads are the people your assistants call. Orato groups them into **lists** (also called batches). Any list can be used in a [campaign](/campaigns), and every contact is also available in the [manual calls phonebook](/manual-calls#call-from-the-phonebook).
 
 <Frame>
-  ![Lead Batches page](/images/app/leads.png)
+  ![Leads page](/images/app/leads.jpg)
 </Frame>
 
-## The Lead Batches page
+## The Leads page
+
+Click **Leads** in the sidebar.
 
 | Stat | Meaning |
 | --- | --- |
-| **Total batches** | Number of lead batches |
-| **Total leads** | Leads across all batches |
-| **Avg per batch** | Average batch size |
+| **Lists** | Number of lead lists |
+| **Leads** | Leads across all lists |
+| **Avg per list** | Average list size, with the median |
 
-Use the toolbar to search batches, filter by source, sort (for example **Newest first**), and switch between grid and list views.
+Use the toolbar to search lists, filter by source (**All sources**), sort (for example **Newest first**), and switch between grid and list views.
 
-## Create a batch manually
+Each list card shows its name, description, source (**CSV Upload** or **Manual**), creation date, and number of leads, with two buttons:
+
+- **Add leads**: add more contacts to this list.
+- **Start campaign**: open the campaign wizard with this list selected.
+
+A **Default Batch** (tagged **DEFAULT**) is created for you and holds leads you add without choosing a list.
+
+### List actions
+
+Open the **...** menu on a list card:
+
+| Action | What it does |
+| --- | --- |
+| **View leads** | Open the list and see every lead |
+| **Edit list** | Change the name, description, or color |
+| **Empty list (delete all leads)** | Remove every lead but keep the list |
+| **Delete list** | Delete the list and its leads |
+
+<Warning>
+  Emptying or deleting a list can't be undone. Export the list first if you might need the leads later.
+</Warning>
+
+## Upload a lead file
+
+Every file you upload becomes a new list.
 
 <Steps>
-  <Step title="Click Create batch">
-    On the **Leads** page, click **Create batch** and stay on the **Manual Batch** tab.
+  <Step title="Open the upload page">
+    On **Leads**, click **Add leads → Upload a file**.
+  </Step>
+  <Step title="Choose your file">
+    Drag a file onto **Drop your lead file here** or click **Choose file**. CSV and Excel files up to **5 MB** are supported. Orato shows the row and column count.
+  </Step>
+  <Step title="Name the list">
+    The **List name** is filled in from the file name. Change it if you like. Click **More options** to add a **Description** and a **Color**.
+  </Step>
+  <Step title="Match your columns">
+    For each column in your file, choose how to **use** it:
 
-    <Frame>
-      ![Create New Lead Batch, manual](/images/app/leads-create-manual.png)
-    </Frame>
-  </Step>
-  <Step title="Fill in the details">
-    | Field | Required | Notes |
-    | --- | --- | --- |
-    | **Batch Name** | Yes | Up to 50 characters, for example `Q1 Property Enquiries` |
-    | **Description** | No | Up to 500 characters |
-    | **Color** | No | Helps you tell batches apart |
-    | **Tags** | No | Type a tag and click **Add** |
-  </Step>
-  <Step title="Create and add leads">
-    Click **Create Batch**, then use **Add lead** to add contacts to it.
-  </Step>
-</Steps>
+    | Option | What happens |
+    | --- | --- |
+    | **Phone** | The number to call. Required: exactly one column. |
+    | **Name** | The lead's name, used for `{{customer_name}}` |
+    | **Keep as detail** | Saved on the lead as a custom detail, for example **City** or **Policy No** |
+    | **Don't import** | The column is ignored |
 
-## Import from CSV or Excel
-
-<Steps>
-  <Step title="Open the CSV tab">
-    Click **Create batch**, then select **Batch with CSV**.
-
-    <Frame>
-      ![Create New Lead Batch, CSV import](/images/app/leads-create-csv.png)
-    </Frame>
+    Orato guesses the right match for common column names. A green **Phone column selected** badge confirms you're ready.
   </Step>
-  <Step title="Name the batch">
-    Enter a **Batch Name** and optional description and color.
+  <Step title="Set the default country">
+    Under **Numbers without a country code are from**, choose the country to use for numbers that don't start with `+`, for example **India (+91)**.
   </Step>
-  <Step title="Upload the file">
-    Click **Download Template** for a starter file, or drag in your own. CSV, XLS, and XLSX files up to 3 MB are supported.
-  </Step>
-  <Step title="Create">
-    Click **Create Batch with CSV**.
+  <Step title="Check the preview and import">
+    The preview shows how the first rows will be imported, including the detected country of each number. Click **Import N rows**.
   </Step>
 </Steps>
 
 ### File format
 
-| Column | Required | Notes |
-| --- | --- | --- |
-| `name` | Yes | The lead's name. Used for `{{customer_name}}`. |
-| `phone` | Yes | Include the country code, for example `+919876543210` |
-| `email` | No | |
-| `notes` | No | |
-| Any other column | No | Saved as additional info on the lead, for example `Company` |
+Column names don't have to match exactly, because you match them during upload. A good file looks like this:
 
 ```csv
-name,phone,email,notes,Company
-Rahul Sharma,+919876543210,rahul@example.com,Enquired about 2BHK,Sharma Traders
-Ananya Iyer,+919812345678,,Prefers evening calls,
+Name,Phone,Email,City,Policy No,Due Date
+Rahul Sharma,+919876543210,rahul@example.com,Mumbai,POL-4821,15-11-2026
+Ananya Iyer,9812345678,,Chennai,POL-4822,20-11-2026
 ```
 
 <Tip>
-  Always use full international numbers with a `+` and country code. Numbers without a country code may fail to connect.
+  Use full international numbers with a `+` and country code whenever you can. If your file mixes countries, numbers without a code are treated as the default country you pick.
 </Tip>
+
+Extra columns kept as details can feed your assistant's [variables](/assistants/variables) in a campaign, so each lead hears their own details.
+
+## Add a single lead
+
+<Steps>
+  <Step title="Open Add lead">
+    Click **Add leads → Add one lead** on the Leads page, or **Add lead** inside a list.
+  </Step>
+  <Step title="Choose the list">
+    Under **Add to list**, pick the list. Inside a list, it's selected for you.
+  </Step>
+  <Step title="Enter the details">
+    Enter the **Name** and **Phone** (choose the country code first). If the list has custom columns, they appear under **Details in this list**. Click **\+ Add a detail** for a new one, or **More** for **Email** and **Notes**.
+  </Step>
+  <Step title="Save">
+    Click **Add lead**, or **Save and add another** to keep going.
+  </Step>
+</Steps>
+
+## Work with leads in a list
+
+<Frame>
+  ![Leads in a list](/images/app/leads-list.jpg)
+</Frame>
+
+Click a list card (or **View leads**) to open it. The table shows each lead's **Status**, number of **Calls**, and **Last contact**. Use the **All** and **New** filters or search by name or number. Click **Export** to download the list.
+
+Open the **...** menu on a lead:
+
+| Action | What it does |
+| --- | --- |
+| **AI call** | Opens **Make Outbound Call** with this lead selected. Choose an assistant and click **Initiate Call**. |
+| **View details** | Opens the lead's full record |
+| **Edit lead** | Change the lead's name, number, or details |
+| **Delete** | Remove the lead |
+
+### Lead details
+
+<Frame>
+  ![Lead details panel](/images/app/lead-details.jpg)
+</Frame>
+
+The **Lead details** window shows:
+
+- **Name and phone**, **Call count**, and **Last contact** date
+- **Status** (for example **New** or **Called**) and **Source** (for example **CSV Upload**)
+- **Custom columns**: every detail kept from your file, such as policy number, plan name, premium, due date, city, and advisor
+- **System information**: when the lead was created and last updated
+
+Buttons at the bottom let you place an **AI Call**, **Edit lead**, or **Delete lead**.
 
 ## Next steps
 
-<CardGroup cols={2}>
+<CardGroup cols={3}>
   <Card title="Campaigns" icon="bullhorn" href="/campaigns">
-    Call every lead in a batch.
+    Call every lead in a list.
   </Card>
   <Card title="Outbound calls" icon="phone-arrow-up-right" href="/calls/outbound">
-    Call a single lead.
+    Have an assistant call one lead.
+  </Card>
+  <Card title="Manual calls" icon="headset" href="/manual-calls">
+    Dial leads yourself from the browser.
   </Card>
 </CardGroup>
