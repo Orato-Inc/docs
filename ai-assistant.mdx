@@ -72,7 +72,11 @@ The editor has a menu of sections on the left, under the assistant's name and ro
   </Card>
 
   <Card title="Advanced" icon="gear" href="/assistants/advanced">
-    Transcriber, call limits, end call phrases, recording, transfer to a human, ticketing, and knowledge documents.
+    Transcriber, call limits, call-end warning, background audio, voicemail detection, inactivity warning, recording, and knowledge documents.
+  </Card>
+
+  <Card title="Tools" icon="wrench" href="/assistants/tools">
+    Lead webhooks before the call, transfer to a human and calendar checks during it, and meeting booking after it.
   </Card>
 </CardGroup>
 
@@ -80,7 +84,7 @@ When you create a new assistant, click **Create Assistant** at the bottom of the
 
 ## Live cost estimate
 
-Every section of the editor shows the estimated cost per minute at the top, in USD with an approximate INR value (for example **~\$0.07065 / min ≈ ₹6.63/min**). A colored bar splits it into:
+Every section of the editor except **Prompt** and **Tools** shows the estimated cost per minute at the top, in USD with an approximate INR value (for example **~\$0.07065 / min ≈ ₹6.63/min**). A colored bar splits it into:
 
 | Component | What it covers |
 | --- | --- |
@@ -112,6 +116,8 @@ Click **Test agent** at the top right of the editor, or **Test** on an assistant
 
 - **Voice**: press the call button and talk to the assistant through your microphone. It uses the voice and speed set in **Voice**.
 - **Chat**: type messages to check the assistant's answers quickly, without audio.
+
+Turn on **Phone quality** at the top of the panel to hear the assistant through the 8 kHz phone path, so the voice and any [background audio](/assistants/advanced#background-audio) sound the way they will on a real call. Switching it restarts the session.
 
 Click **End Call** to close the session. Test sessions use your variables' default values and are hidden from analytics unless you choose to include them.
 

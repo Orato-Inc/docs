@@ -1,0 +1,104 @@
+---
+title: "Tools"
+description: "Give your assistant actions before, during, and after a call: start calls from lead webhooks, transfer to a human, check calendar availability, and book meetings."
+icon: "wrench"
+---
+
+The **Tools** section lists the actions your assistant can take. It's the last item in the assistant editor's left menu.
+
+<Frame>
+  ![Tools section, During the call tab](/images/app/assistant-tools.jpg)
+</Frame>
+
+Tools are grouped by when they run:
+
+| Tab | What it's for |
+| --- | --- |
+| **Before the call** | Start a call when something happens outside Orato, such as a new lead in your CRM |
+| **During the call** | Things the agent can do while talking |
+| **After the call** | Actions that run after the call ends |
+
+Each tab has two lists:
+
+- **On this agent**: tools you've added. Enabled tools are available on the next call.
+- **Available to add**: tools you can turn on. Click **Add** next to one to enable it.
+
+Tools are opt-in. A new assistant has none turned on, so it only does what you add here.
+
+<Note>
+  Tools save as soon as you add or change them. You don't need to click **Save changes** at the bottom of the editor.
+</Note>
+
+## Before the call
+
+### Lead webhooks
+
+Start a call when a CRM or form sends a new lead. Each new lead the app sends gets a call from this assistant within the hours you set.
+
+<Frame>
+  ![Lead webhooks on the Before the call tab](/images/app/lead-webhooks.jpg)
+</Frame>
+
+Under **Connect an app**, choose **Bigin by Zoho** or **Any app (webhook)** for any CRM, form tool, Zapier, or Make that can send a webhook. Connected apps are listed under **Connected**, with when the last lead arrived and how many were called this week.
+
+See [Lead webhooks](/integrations/lead-webhooks) for the full setup.
+
+<Info>
+  Lead webhooks are available on **Outbound** assistants that have an **Outbound caller ID**.
+</Info>
+
+## During the call
+
+### Transfer to human
+
+Hand the call to a phone number when the caller asks for a person.
+
+<Steps>
+  <Step title="Add the tool">
+    On the **During the call** tab, click **Add** next to **Transfer to human**.
+  </Step>
+  <Step title="Enter the number">
+    Enter the **Phone number** in E.164 format, such as `+14155552671`.
+  </Step>
+  <Step title="Tell the agent when to use it">
+    Add a line to your instructions so the hand-off sounds natural:
+
+    ```text
+    If the caller asks for a person or you cannot help after two tries,
+    say "Let me connect you with someone from our team" and transfer the call.
+    ```
+  </Step>
+</Steps>
+
+<Warning>
+  Make sure the transfer number is staffed during calling hours. A transfer to an unanswered line is a poor experience for the caller.
+</Warning>
+
+### Check calendar availability
+
+Look up free times on the agent owner's Google Calendar during the call, so the agent can offer real slots.
+
+Connect Google Calendar first. Until you do, the tool shows **Connect Google Calendar first** with a link to **Open Integrations**. See [Google Calendar](/integrations/google-calendar).
+
+## After the call
+
+### Book meeting on calendar
+
+After the call, book a meeting when the caller agreed a time. The meeting appears on the [Meetings](/meetings) page and in your Google Calendar.
+
+This tool also needs Google Calendar connected first.
+
+<Tip>
+  Use **Check calendar availability** and **Book meeting on calendar** together: the agent offers a free slot during the call, and the meeting is booked once the call ends.
+</Tip>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Lead webhooks" icon="link" href="/integrations/lead-webhooks">
+    Call new CRM and form leads automatically.
+  </Card>
+  <Card title="Google Calendar" icon="calendar" href="/integrations/google-calendar">
+    Connect your calendar for availability and booking.
+  </Card>
+</CardGroup>

@@ -1,6 +1,6 @@
 ---
 title: "Integrations overview"
-description: "Connect Orato to your ticketing, CRM, calendar, messaging, and productivity tools."
+description: "Connect Orato to your CRM, lead sources, ticketing, calendar, messaging, and productivity tools."
 icon: "plug"
 ---
 
@@ -16,6 +16,8 @@ Integrations marked **Connect** are available now. Others show **Request this in
 
 | Integration | Category | What it does | Status |
 | --- | --- | --- | --- |
+| **Bigin by Zoho** | CRM | New contacts in Bigin get a call from your agent. See [Lead webhooks](/integrations/lead-webhooks). | Connect |
+| **Any app (webhook)** | Webhook | Any CRM, form tool, Zapier, or Make that can send a webhook gets its leads called. See [Lead webhooks](/integrations/lead-webhooks). | Connect |
 | **Zoho Desk** | Ticketing | Raise and track support tickets directly from calls in real time | Connect |
 | **Zendesk** | Ticketing | Create and manage support tickets without leaving Orato | Connect |
 | **Freshdesk** | Ticketing | Manage support tickets during calls | Request |
@@ -29,9 +31,13 @@ Integrations marked **Connect** are available now. Others show **Request this in
 | **Microsoft Teams** | Productivity | Get call and lead alerts in Teams channels | Request |
 | **Zapier** | Productivity | Connect Orato to thousands of other apps | Request |
 
-Use the search box or the **Ticketing**, **CRM**, **Communication**, and **Productivity** filters to find an integration. The **Docs** link on each card opens that vendor's documentation.
+Use the search box or the **Ticketing**, **CRM**, **Communication**, **Productivity**, and **Webhook** filters to find an integration. The **Docs** link on each card opens that vendor's documentation.
 
 ## Connect an integration
+
+<Note>
+  **Bigin by Zoho** and **Any app (webhook)** connect to an assistant rather than through a sign-in window. Click **Connect**, choose the agent that calls these leads, and finish setup on its page. See [Lead webhooks](/integrations/lead-webhooks).
+</Note>
 
 <Steps>
   <Step title="Click Connect">
@@ -66,6 +72,9 @@ Connected integrations show a **Connected** badge and the counter at the top upd
 ## Guides
 
 <CardGroup cols={2}>
+  <Card title="Lead webhooks" icon="link" href="/integrations/lead-webhooks">
+    Call new CRM and form leads automatically
+  </Card>
   <Card title="Ticketing" icon="ticket" href="/integrations/ticketing">
     Zoho Desk and Zendesk
   </Card>
