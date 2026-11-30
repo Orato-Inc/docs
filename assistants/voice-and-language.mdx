@@ -44,22 +44,20 @@ The **Voice** section controls how your assistant sounds and which languages it 
 
 ### Primary language
 
-The language the agent starts the conversation in. Options include:
+The language the agent starts the conversation in, for example **English (India)**. The options are grouped like this:
 
-- English (US)
-- English (India)
-- Hindi
-- Tamil
-- Telugu
-- Marathi
-- Gujarati
-- Bengali
+| Group | Languages |
+| --- | --- |
+| **English** | English (US), English (India) |
+| **Indian languages** | Hindi, Tamil, Telugu, Marathi, Gujarati, Bengali, Kannada, Malayalam, Punjabi, Odia |
+| **Arabic** | Arabic (UAE), Arabic, Arabic (Saudi) |
+| **International** | Spanish, French, German, Portuguese, Japanese, Italian, Dutch, Russian |
 
 The primary language also guides which [transcriber](/assistants/advanced#transcriber) Orato picks for you.
 
 ### Auto switch language
 
-Turn on **Auto switch language** to let the agent follow the caller. If the caller switches language mid-call, the agent switches too.
+Turn on **Auto switch language** to let the agent follow the caller. If the caller switches language mid-call, the agent switches too. With it off, the agent stays in the primary language for the whole call.
 
 When switching is on, choose the languages the agent can switch to:
 
@@ -69,6 +67,12 @@ When switching is on, choose the languages the agent can switch to:
 | **Additional languages** | Optional extra languages |
 
 Pick only the languages your callers actually speak. An agent can use up to **4 languages** in total, including the primary language.
+
+English works with every group. The other groups can't be mixed on one agent, because each uses a different speech model: an agent can speak Hindi and Tamil, or Arabic and English, but not Hindi and Arabic or Arabic and Spanish. Languages that don't fit your current choice aren't available to pick.
+
+<Tip>
+  For Gulf callers, choose **Arabic (UAE)** or **Arabic (Saudi)** as the primary language and add **English** as the secondary language. Orato routes Arabic agents to a speech model built for Arabic automatically.
+</Tip>
 
 <Note>
   For the best results in a non-English language, also translate your instructions with **Translate prompt** on the [Prompt](/assistants/prompt#translate-prompt) tab and choose a voice that supports that language.

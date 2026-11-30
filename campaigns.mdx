@@ -49,10 +49,28 @@ Click **Next: upload file**.
 
 Either upload a new file or reuse a list:
 
-- **Upload**: drag a CSV or Excel file (up to 5 MB) onto **Drop your lead file here**, or click **Choose file**. Under **Match your columns**, choose what each column is used as: **Phone** (required), **Name**, one of the agent's variables, or **Don't use**. If the file has no column for one of the agent's variables, the wizard shows how many details weren't found in your file. For each one, either **match it to a column** or **type one value for everyone** on the list. Set the country for numbers without a code, then click **Import list** to save it as a new lead list.
+- **Upload**: drag a CSV or Excel file (up to 5 MB) onto **Drop your lead file here**, or click **Choose file**. Click **Import list** to save it as a new lead list.
 - **Reuse**: under **Or use a list you uploaded before**, pick a list, for example **Indian Real Estate · 418 leads**.
 
-Click **Next: review**.
+#### Match your columns
+
+Under **Match your columns**, choose what each column is used as: **Phone** (required), **Name**, one of the agent's variables, or **Don't use**. Orato matches columns with similar names for you, for example a column called `advisor` to **Advisor name**, and shows how many details it matched. Change any match that's wrong.
+
+Set **Numbers without a country code are from** to the country of your leads. If the numbers don't look valid for that country, the wizard says so and marks them **invalid** in the preview.
+
+#### Check dates and missing details
+
+<Frame>
+  ![Date check and missing-detail decisions](/images/app/campaigns-checks.jpg)
+</Frame>
+
+Before you continue, the wizard checks your file:
+
+- **Quick check on dates**: if a date could be read two ways, for example `01-12-2026`, Orato shows how it read it (**1 December 2026**) and asks you to confirm. Click **Yes** or choose the other reading.
+- **Ready to call**: the number of leads that have everything the agent needs, for example **3 ready to call**.
+- **Need a decision**: leads missing a detail the agent uses, for example **1 lead has no City**. For each missing detail, choose **Say ... instead** and type a value the agent uses for everyone missing it (for example `your city`), or **Don't call them** to leave those leads out.
+
+Click **Next: review**, or **Save as draft** to finish later.
 
 ### Step 3: Review and launch
 
@@ -62,14 +80,15 @@ Click **Next: review**.
 
 | Setting | What it does |
 | --- | --- |
-| **Opening preview** | Shows how the agent will start the call. If the first message is blank, the agent writes its own greeting for each call. |
+| **Opening preview** | Shows how the agent will start the call, filled in with each lead's details. Use the arrows to step through leads (for example **1 of 4**). If the first message is blank, the agent writes its own greeting for each call. |
+| **Hear it before your leads do** | Enter **Your phone number** and click **Call me as** (followed by your name) to get a test call from the agent before you launch |
 | **Skip leads called in the last N days** | On by default (30 days). Leaves out anyone already called recently so you don't call them twice. Untick it to call everyone. |
 | **When should calls start?** | **Now**, or **Pick a date and time** to schedule the campaign |
 | **Lines for this campaign** | Under **More settings**: **All available**, **Up to 1**, **Up to 2**, and so on. Limits how many calls this campaign makes at the same time. |
 
 The **Summary** on the right shows the campaign name, agent, file, how many leads will be **called**, and how many are **skipped**. If every lead is skipped, Orato tells you so and **Launch campaign** stays disabled.
 
-Click **Launch campaign**. Use **Back to file** to change the list or **Exit to campaigns** to leave without launching.
+Click **Launch campaign**. Use **Back to file** to change the list, **Save as draft** to launch later, or **Exit to campaigns** to leave. When you exit, Orato asks whether to discard the campaign; your lead list stays in **Leads** either way.
 
 <Info>
   Lines are shared. Your organization's call lines are used by campaigns, inbound calls, and manual calls together. Add more under [Call concurrency](/account/billing#call-concurrency).
@@ -161,7 +180,7 @@ Individual calls, with transcripts and recordings, appear in [Logs](/calls).
 
 ## Best practices
 
-- **Test first.** Run a small list of internal numbers before calling real leads.
+- **Test first.** Use **Hear it before your leads do** on the review step, or run a small list of internal numbers before calling real leads.
 - **Keep "Skip leads called" on** to avoid calling the same person twice in a short time.
 - **Call at sensible hours** in your leads' time zone, and respect do-not-call requests. Use **Hourly performance** to find when people answer.
 - **Keep lists focused.** One audience and one goal per campaign makes results easier to read.

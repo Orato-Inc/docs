@@ -1,0 +1,147 @@
+---
+title: "Lead webhooks"
+description: "Call new leads automatically the moment your CRM, form tool, Zapier, or Make sends them to Orato."
+icon: "link"
+---
+
+A **lead webhook** gives an outbound assistant its own URL. When your CRM or form sends a new lead to that URL, Orato calls the lead within the hours you set. Use it for speed-to-lead: a person who just filled in a form gets a call while they're still interested.
+
+<Frame>
+  ![Lead webhooks on an assistant's Tools section](/images/app/lead-webhooks.jpg)
+</Frame>
+
+## What you can connect
+
+| App | Use it for |
+| --- | --- |
+| **Bigin by Zoho** | New contacts in Bigin get a call from your agent |
+| **Any app (webhook)** | Any CRM, form tool, Zapier, or Make that can send a webhook |
+
+## Before you start
+
+- An **Outbound** assistant with an **Outbound caller ID**. See [Settings](/assistants/settings). If the assistant has no number, setup shows **This agent has no caller number. Assign a phone number to it first.**
+- Enough [wallet balance](/account/billing). Calls are charged to your organization's wallet.
+- Permission to make calls and manage integrations. See [Team and roles](/account/team-and-roles).
+
+## Connect an app
+
+You can start from the assistant or from the Integrations page.
+
+<Tabs>
+  <Tab title="From the assistant">
+    Open the assistant, go to **Tools**, and stay on the **Before the call** tab. Under **Lead webhooks**, click **Connect** next to the app.
+  </Tab>
+  <Tab title="From Integrations">
+    Go to **Integrations** and click **Connect** on the **Bigin by Zoho** or **Any app (webhook)** card. Choose the agent that calls these leads. You'll finish setup on that agent's page.
+  </Tab>
+</Tabs>
+
+Then fill in the setup form:
+
+<Steps>
+  <Step title="Name and agent">
+    Give the webhook a **Name** (for example `Website form` or `Zoho`) and check the **Agent** that will make the calls.
+  </Step>
+  <Step title="Fields from your app">
+    Type each field name exactly as your app sends it:
+
+    | Field | Required | Example field name |
+    | --- | --- | --- |
+    | **Lead ID** | Yes | `external_id` |
+    | **Phone** | Yes | `phone` |
+    | **Name** | Optional | `name` |
+    | **Email** | Optional | `email` |
+
+    Orato uses **Lead ID** to spot repeats, so the same lead is never called twice for one webhook.
+  </Step>
+  <Step title="Values the agent says">
+    If the assistant's prompt uses [custom variables](/assistants/variables), pick the field that fills each one, for example `{{company}}`. A variable without a field uses its default value on the agent. If it has no default, setup asks you to map it before you can create the webhook.
+  </Step>
+  <Step title="When to call">
+    | Setting | Default | What it does |
+    | --- | --- | --- |
+    | **Wait after a lead arrives** | 30 seconds | Pause before dialing, in seconds or minutes |
+    | **Hours** | 09:00 to 19:00 | The calling window |
+    | **Time zone** | Your workspace time zone | Time zone for the calling window |
+    | **Days** | Every day | Tick the days calls may go out |
+
+    Leads that arrive outside these hours are called when the hours start.
+  </Step>
+  <Step title="Numbers">
+    Set **Country for local numbers**, the country used for phone numbers sent without a country code. It defaults to your account's country.
+  </Step>
+  <Step title="Copy your URL">
+    Create the webhook. Orato shows **Your new URL**. Copy it now: you won't see it again.
+
+    <Warning>
+      Treat the webhook URL like a password. Anyone with it can send leads that your assistant will call. If it leaks, get a new one (see [Manage a webhook](#manage-a-webhook)).
+    </Warning>
+  </Step>
+  <Step title="Paste the URL into your app">
+    Paste the URL into your app, then send a test lead with your own number. See the app's steps below.
+  </Step>
+</Steps>
+
+## Set up your app
+
+<AccordionGroup>
+  <Accordion title="Bigin by Zoho" icon="address-book">
+    1. In Bigin, open **Settings → Automation → Webhooks** and add a webhook.
+    2. Set the method to **POST**, **URL to notify** to your Orato webhook URL, and **Module** to **Contacts**.
+    3. Set **Body** to **Form-Data**. Add one parameter per field you set up in Orato, using the merge-field picker. For example, **Contact Id** for `external_id` and **Mobile** for `phone`.
+    4. Open **Settings → Automation → Workflow rules**, create a rule for **Contacts** "when a record is created", and pick this webhook as the action.
+    5. Create a test contact with your own number to check it.
+  </Accordion>
+  <Accordion title="Any app (webhook)" icon="link">
+    1. In your app (CRM, form tool, Zapier, or Make), send a **POST** request to your Orato webhook URL whenever a new lead is created.
+    2. Send form fields (recommended) or JSON, using the field names you set up in Orato.
+    3. Send a test lead with your own number to check it.
+  </Accordion>
+</AccordionGroup>
+
+## Track leads and requests
+
+Click a connected webhook to open it. The header shows the app, the last characters of the URL (for example **URL ending …7Epk**), and an **On** switch.
+
+<Frame>
+  ![Lead webhook details, Leads tab](/images/app/lead-webhook-details.jpg)
+</Frame>
+
+| Tab | What it shows |
+| --- | --- |
+| **Leads** | Every lead the webhook received, with when it arrived and its status. Filter by **Waiting**, **Calling**, **Called**, **Not called**, or **Failed**. Click **View call** to open the call in [Logs](/calls). |
+| **Requests** | Every request the app sent in the last 7 days, filtered by **Accepted**, **Duplicate**, or **Rejected**. Rejected requests show the reason, such as **Phone number was empty** or **Lead ID was empty**. Click **What the app sent** to see the request, with values partly hidden. |
+| **Settings** | Change the name, field names, variable mapping, calling hours, and country. Click **Save changes**, or **Undo changes** to discard edits. |
+| **Test** | Check a sample lead without waiting for your app. See below. |
+
+<Tip>
+  If leads aren't being called, check **Requests** first. Most problems are a field name that doesn't match what the app sends.
+</Tip>
+
+### Test a webhook
+
+On the **Test** tab, edit the **Sample lead** values as your app would send them, then choose **What to do**:
+
+- **Check only (no call)**: shows whether **This lead would be called**, the **Number we would call**, and when it **Would call at** given your calling hours.
+- **Call a test number**: places a real call to the **Test phone number** you enter. This is charged to the wallet.
+
+## Manage a webhook
+
+| Action | How |
+| --- | --- |
+| **Pause or resume** | Use the **On** switch in the webhook's header. You need permission to make calls to turn it on. |
+| **Get a new URL** | Open the **...** menu and choose **Get a new URL**. The old URL stops working immediately, so paste the new one into your app. |
+| **Archive** | Open the **...** menu and choose **Archive**. Leads waiting to be called won't be called. Leads and past calls are kept. |
+
+On the **Integrations** page, the **Any app (webhook)** card shows how many webhooks are connected. Click **Manage** on the card (for example **Manage 1 webhook**) to see them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Tools" icon="wrench" href="/assistants/tools">
+    Everything your assistant can do before, during, and after a call.
+  </Card>
+  <Card title="Campaigns" icon="bullhorn" href="/campaigns">
+    Call a whole list at once instead.
+  </Card>
+</CardGroup>

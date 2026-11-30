@@ -31,6 +31,7 @@
               "assistants/voice-and-language",
               "assistants/settings",
               "assistants/advanced",
+              "assistants/tools",
               "assistants/branding",
               "assistant-templates"
             ]
@@ -87,6 +88,7 @@
             "group": "Integrations",
             "pages": [
               "integrations/overview",
+              "integrations/lead-webhooks",
               "integrations/slack",
               "integrations/ticketing",
               "integrations/google-calendar",

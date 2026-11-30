@@ -1,6 +1,6 @@
 ---
 title: "Multilingual assistants"
-description: "Serve callers in Hindi, Indian English, and regional languages like Tamil, Telugu, Marathi, Gujarati, and Bengali."
+description: "Serve callers in Hindi, Indian English, regional languages like Tamil and Telugu, Arabic, and international languages like Spanish and French."
 icon: "language"
 ---
 
@@ -8,7 +8,9 @@ Orato is built for multilingual markets like India. An assistant can start in on
 
 ## Supported languages
 
-Choose the **Primary language** on the [Voice](/assistants/voice-and-language#languages) tab. Options include English (US), English (India), Hindi, Tamil, Telugu, Marathi, Gujarati, and Bengali.
+Choose the **Primary language** on the [Voice](/assistants/voice-and-language#languages) tab. Options include English (US) and English (India); Hindi, Tamil, Telugu, Marathi, Gujarati, Bengali, Kannada, Malayalam, Punjabi, and Odia; Arabic (UAE), Arabic, and Arabic (Saudi); and Spanish, French, German, Portuguese, Japanese, Italian, Dutch, and Russian.
+
+English can be combined with any language. Indian languages, Arabic, and international languages can't be mixed on one assistant. See [Voice and language](/assistants/voice-and-language#auto-switch-language).
 
 ## Set up a multilingual assistant
 
@@ -39,6 +41,14 @@ Choose the **Primary language** on the [Voice](/assistants/voice-and-language#la
 - Tell the assistant how to handle Hinglish, for example `If the caller mixes Hindi and English, reply the same way.`
 - Keep numbers simple. Ask the assistant to say amounts in lakhs and crores if that's what callers expect.
 - Test with native speakers before launching a campaign.
+
+## Arabic assistants
+
+For callers in the UAE and Gulf, set the primary language to **Arabic (UAE)** or **Arabic (Saudi)**, and add **English** as a secondary language if callers switch between the two. Orato uses **Deepgram Nova-3** for Arabic speech recognition automatically. Translate your instructions into Arabic with **Translate prompt**, and pick a voice that speaks Arabic naturally.
+
+<Tip>
+  Arabic can be paired with English, but not with Indian or other international languages on the same assistant. Build a separate assistant for each language group.
+</Tip>
 
 ## Next steps
 

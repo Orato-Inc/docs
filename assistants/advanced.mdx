@@ -1,20 +1,24 @@
 ---
 title: "Advanced"
-description: "Override the transcriber, set call limits and end call phrases, enable recording, transfer callers to a human, raise support tickets, and attach knowledge documents."
+description: "Override the transcriber and control how calls run: max duration, inactivity, call-end warning, background audio, voicemail detection, end call phrases, recording, and knowledge documents."
 icon: "gear"
 ---
 
-The **Advanced** section holds call controls and the actions your assistant can take during a conversation. Every field is optional.
+The **Advanced** section holds the call controls for your assistant. Every field is optional, and the defaults work for most assistants.
 
 <Frame>
-  ![Advanced tab](/images/app/assistant-advanced.jpg)
+  ![Advanced section](/images/app/assistant-advanced.jpg)
 </Frame>
+
+<Note>
+  **Transfer to human** and calendar actions have moved to the [Tools](/assistants/tools) section. Ticketing tools are connected on the [Integrations](/integrations/ticketing) page.
+</Note>
 
 ## Transcriber
 
-Orato picks the speech-to-text model automatically from your [languages](/assistants/voice-and-language#languages). The default for English is **Flux English (Recommended)**.
+Orato picks the speech-to-text model automatically from your [languages](/assistants/voice-and-language#languages), for example **Flux English** for English-only assistants and **Flux Multilingual** when callers mix languages. Arabic assistants use **Deepgram Nova-3** automatically, because Flux Multilingual doesn't support Arabic.
 
-Override it only if you need a specific model. Click **Change**, then choose:
+Override it only if you need a specific model. Click **Change**, then choose a provider and model:
 
 | Provider | Models |
 | --- | --- |
@@ -24,7 +28,7 @@ Override it only if you need a specific model. Click **Change**, then choose:
 Click **Reset to recommended** to go back to automatic selection.
 
 <Tip>
-  Use **Sarvam AI** for Hindi and Indian regional languages, and **Flux Multilingual** when callers mix languages.
+  Use **Sarvam AI** for Hindi and Indian regional languages, and **Flux Multilingual** when callers mix English with Spanish, French, German, or other international languages.
 </Tip>
 
 ## Call limits
@@ -32,43 +36,89 @@ Click **Reset to recommended** to go back to automatic selection.
 | Field | Default | What it does |
 | --- | --- | --- |
 | **Max Duration (s)** | 300 | Longest a single call can last, in seconds |
-| **Silence Timeout (s)** | 30 | How long the assistant waits in silence before ending the call |
+| **Inactivity duration (s)** | 30 | Hang up after this much silence. If an [inactivity warning](#inactivity-warning) is on, the call ends this long after the warning. |
 | **Response Delay (s)** | 0.0 | Extra pause before the assistant replies |
 
 <Note>
   Raise **Max Duration** for support or consultation calls that run longer than five minutes. Keep it lower for quick qualification calls to control cost.
 </Note>
 
+For [Web Widget](/assistants/branding) assistants, **Max Duration** caps a single widget voice session (billing stops when it ends), and **Inactivity duration** ends the voice session after silence. Chat mode isn't affected.
+
+## Call-end warning
+
+Off by default. Turn it on so the agent gets a short wrap-up cue before **Max Duration** is reached, and the goodbye isn't cut mid-sentence.
+
+| Field | Default | Notes |
+| --- | --- | --- |
+| **Warn this many seconds before** | 15 | Must be shorter than **Max Duration** |
+
+<Frame>
+  ![Call-end warning, background audio, voicemail detection, and inactivity warning](/images/app/assistant-call-settings.jpg)
+</Frame>
+
+## Background audio
+
+Off by default. Turn it on to play a soft ambient sound under the agent on phone calls and web voice, so the call sounds like it comes from a real office.
+
+| Field | Default | Notes |
+| --- | --- | --- |
+| **Sound** | Office | **Office** or **Call centre** |
+| **Volume** | 15% | How loud the background is, as the caller hears it. The agent's voice plays on top. |
+
+Click **Preview** to hear it. Phone call recordings include the background.
+
+## Voicemail & unreachable detection
+
+On by default for phone assistants. The agent hangs up when the call reaches voicemail, a carrier "switched off / not reachable" recording, or an automated menu, so you don't pay for talking to a machine.
+
+<Warning>
+  Turn this off for assistants that need to dial business phone menus (IVRs). Otherwise the agent hangs up when the menu answers.
+</Warning>
+
+### When voicemail is detected
+
+| Option | What happens |
+| --- | --- |
+| **Hang up** (default) | The agent ends the call |
+| **Leave a message** | The agent speaks your **Voicemail message**, then hangs up |
+
+The **Voicemail message** is spoken exactly as written, up to 1,000 characters. It supports `{{customer_name}}` and your other [lead variables](/assistants/variables):
+
+```text
+Hi {{customer_name}}, this is Priya from Acme Realty about the property you enquired about.
+Please call us back on this number. Thank you!
+```
+
+If the message is empty, the agent always hangs up.
+
+<Info>
+  **Leave a message** isn't available with India telephony. On Indian numbers, the agent hangs up when it detects voicemail.
+</Info>
+
+## Inactivity warning
+
+When the caller goes quiet, the agent checks in once before ending the call. It says "Are you still there?", or "Sorry, I couldn't hear you" if the caller spoke but nothing usable was understood. The call then ends at the **Inactivity duration**.
+
+| Field | Default | Notes |
+| --- | --- | --- |
+| **Inactivity warning** | 5 seconds | **Off**, **3 seconds**, **5 seconds**, or **7 seconds**. Must be shorter than the inactivity duration. |
+| **"Still there?" line** | Optional | Your own check-in line, spoken as written in the primary language. Leave blank and the agent writes a short line. |
+| **"Couldn't hear" line** | Optional | Used when speech was detected but nothing usable was understood |
+
 ## End call phrases
 
 The assistant hangs up if the caller says one of these phrases. Type a phrase and press **Enter** to add it, for example `bye`, `not interested`, or `don't call me again`.
 
+For Web Widget assistants, the session ends when the agent's reply contains one of these phrases.
+
 ## Enable recording
 
-On by default. Turn it off if you don't want calls recorded.
+On by default for phone assistants. Turn it off if you don't want calls recorded.
 
 <Warning>
   Recording rules differ by country. Make sure you inform callers and follow the laws that apply to you.
 </Warning>
-
-## Transfer to Human
-
-Enter a phone number in E.164 format, such as `+14155552671`. When the caller asks for a human, the assistant bridges the call to this number.
-
-Add a line to your instructions so the hand-off sounds natural:
-
-```text
-If the caller asks for a person or you cannot help after two tries,
-say "Let me connect you with someone from our team" and transfer the call.
-```
-
-<Warning>
-  Make sure the transfer number is staffed during calling hours. A transfer to an unanswered line is a poor experience for the caller.
-</Warning>
-
-## Ticketing integration
-
-When a caller reports an issue, the assistant raises a ticket in the tool you select here, such as Zoho Desk or Zendesk. Connect the tool on the [Integrations](/integrations/ticketing) page first; until then the field shows **No integrations connected yet**.
 
 ## Knowledge documents
 
@@ -81,10 +131,10 @@ Choose documents from your [knowledge base](/knowledge-base) for this assistant 
 ## Next steps
 
 <CardGroup cols={2}>
+  <Card title="Tools" icon="wrench" href="/assistants/tools">
+    Transfer to a human, check calendars, and call webhook leads.
+  </Card>
   <Card title="Knowledge base" icon="book" href="/knowledge-base">
     Upload the documents your assistant needs.
-  </Card>
-  <Card title="Integrations" icon="plug" href="/integrations/overview">
-    Connect ticketing and other tools.
   </Card>
 </CardGroup>

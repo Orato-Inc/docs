@@ -20,16 +20,28 @@ Your balance is always visible in the top bar of the app. Click the **\+** next 
   <Step title="Open Billing & Credits">
     Go to **Settings → Billing & Credits**, or click **Add funds** on the Phone Numbers page.
   </Step>
+  <Step title="Add billing details (first time only)">
+    The first time you top up, Orato asks for your **Billing country**. Indian workspaces also enter a legal or business name, state, and optional GSTIN for the GST invoice. You only do this once.
+
+    <Warning>
+      Your billing country decides how you pay and can't be changed after your first payment. Contact support if it needs to change.
+    </Warning>
+  </Step>
   <Step title="Choose an amount">
     Pick **$25**, **$50**, **$100**, or **$200**, or enter a custom amount. The minimum is $10 and the maximum is $5,000.
   </Step>
   <Step title="Pay">
-    Click **Continue to payment**. Payments are processed securely by Razorpay.
+    Click **Continue to payment**. How you're charged depends on your billing country.
   </Step>
 </Steps>
 
+| Billing country | How you pay |
+| --- | --- |
+| **India** | Through Razorpay, charged in INR at the live exchange rate. 18% GST on services and estimated Razorpay fees are shown before you pay. |
+| **Any other country** | Through Stripe, charged in USD. Applicable sales tax is added at checkout. |
+
 <Info>
-  You're charged in INR at the live exchange rate, and your wallet stays in USD. 18% GST on services and estimated Razorpay fees are shown before you pay. Orato does not store card details.
+  Your wallet always stays in USD. Orato does not store card details.
 </Info>
 
 ## What uses wallet credit
@@ -80,8 +92,11 @@ Extra lines are monthly leases billed from your wallet. Upgrades take effect imm
 
 ## Invoices
 
-GST tax invoices for your purchases are listed under **Invoices** with invoice number, date, amount, and status. Invoice numbers follow the format `OR/sequence/FY` and are never reused.
+Your invoices are listed under **Invoices** with invoice number, date, amount, and status. Click **View** to open an invoice or **PDF** to download it.
 
-Click **View** to open an invoice or **PDF** to download it. Set the legal name, address, and GSTIN printed on invoices under [Workspace](/account/settings#workspace).
+- **India**: GST tax invoices. Invoice numbers follow the format `OR/sequence/FY` and are never reused.
+- **Other countries**: Stripe invoices. Stripe also emails you an invoice after each top-up.
+
+Set the legal name, address, and GSTIN printed on invoices under [Workspace](/account/settings#billing-address).
 
 Click **See who did what** to open the [Activity log](/activity-log) and review billing changes made by your team.

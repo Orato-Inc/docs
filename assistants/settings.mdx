@@ -64,17 +64,17 @@ A slider from **Focused** to **Creative**. The default is **0.7**.
 
 | Option | Behavior |
 | --- | --- |
-| **Sensitive** | Easiest to interrupt |
-| **Default** | Ignores very short sounds |
-| **Strict** | Only real words stop the agent. Use it for noisy environments. |
+| **Sensitive** | Stops on the caller's first speech. Easiest to interrupt. |
+| **Default** | Ignores short acknowledgements like "yeah" or "ok". Stops after about 0.8 seconds of speech or a few words. |
+| **Strict** | Stops only on a multi-word transcript. Use it for noisy environments. |
 
 ## Next steps
 
 <CardGroup cols={2}>
   <Card title="Advanced" icon="gear" href="/assistants/advanced">
-    Call limits, transfers, recording, and knowledge.
+    Call limits, voicemail, background audio, recording, and knowledge.
   </Card>
-  <Card title="Phone numbers" icon="hashtag" href="/phone-numbers">
-    Buy a number for caller ID or inbound calls.
+  <Card title="Tools" icon="wrench" href="/assistants/tools">
+    Transfer to a human, check calendars, and call webhook leads.
   </Card>
 </CardGroup>

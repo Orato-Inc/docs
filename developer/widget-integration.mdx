@@ -70,6 +70,17 @@ if (window.Orato) {
 
 Reload your site. The launcher button appears in the corner you chose on the Branding tab (bottom right by default). Click it and start a call or chat.
 
+### What visitors see
+
+When a visitor starts a call or chat, the widget shows its progress so they don't talk or type too early:
+
+| State | What the widget shows |
+| --- | --- |
+| **Getting ready** | **Getting ready…** or **Joining…** while the assistant connects. If the visitor tries to speak or type, the widget asks them to wait a moment. |
+| **Ready** | The assistant greets the visitor or invites them to start, for example **Tap the mic to start talking** or **Type a message to begin**. Messages typed while joining are sent once the session is ready. |
+| **Ended** | **Call ended** or **Chat ended**, with **Start new chat** to begin again |
+| **Couldn't connect** | **Couldn't connect. Try again**, with a **Try again** button |
+
 ## Troubleshooting
 
 <AccordionGroup>
@@ -80,6 +91,9 @@ Reload your site. The launcher button appears in the corner you chose on the Bra
   </Accordion>
   <Accordion title="The wrong assistant answers">
     Check that `data-assistant` matches the ID of your Web Widget assistant.
+  </Accordion>
+  <Accordion title="The widget says it couldn't connect">
+    Click **Try again**. If it keeps failing, check that the public key is active and its allowed websites include the page's domain, and that the visitor's network allows secure WebSocket connections.
   </Accordion>
   <Accordion title="The microphone doesn't work">
     The visitor must allow microphone access, and your site must be served over HTTPS.
