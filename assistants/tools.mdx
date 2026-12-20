@@ -1,6 +1,6 @@
 ---
 title: "Tools"
-description: "Give your assistant actions before, during, and after a call: start calls from lead webhooks, transfer to a human, check calendar availability, and book meetings."
+description: "Give your assistant actions before, during, and after a call: start calls from lead webhooks, transfer to a human, book meetings, extract call fields, and send results to your CRM."
 icon: "wrench"
 ---
 
@@ -80,6 +80,14 @@ Look up free times on the agent owner's Google Calendar during the call, so the 
 
 Connect Google Calendar first. Until you do, the tool shows **Connect Google Calendar first** with a link to **Open Integrations**. See [Google Calendar](/integrations/google-calendar).
 
+If **Book meetings with Calendly** is already on for this agent, turn that off first. An agent can use one meeting tool at a time.
+
+### Book meetings with Calendly
+
+Offer open Calendly times and book the meeting during the call. Connect Calendly and pick an event type first. See [Calendly](/integrations/calendly).
+
+If **Check calendar availability** is already on, turn that off first.
+
 ## After the call
 
 ### Book meeting on calendar
@@ -92,11 +100,25 @@ This tool also needs Google Calendar connected first.
   Use **Check calendar availability** and **Book meeting on calendar** together: the agent offers a free slot during the call, and the meeting is booked once the call ends.
 </Tip>
 
+### Advanced Analysis
+
+After each connected call, extract the answers you care about, such as budget or city. See [Advanced Analysis](/assistants/advanced-analysis) for the full steps.
+
+### Send call results
+
+After the call and analysis, post the outcome, notes, and extracted fields to your webhook. See [Send call results](/assistants/send-call-results).
+
 ## Next steps
 
 <CardGroup cols={2}>
-  <Card title="Lead webhooks" icon="link" href="/integrations/lead-webhooks">
-    Call new CRM and form leads automatically.
+  <Card title="Advanced Analysis" icon="list-check" href="/assistants/advanced-analysis">
+    Pull custom fields from each connected call.
+  </Card>
+  <Card title="Send call results" icon="paper-plane" href="/assistants/send-call-results">
+    Update your CRM after every call.
+  </Card>
+  <Card title="Calendly" icon="calendar-days" href="/integrations/calendly">
+    Book Calendly meetings during the call.
   </Card>
   <Card title="Google Calendar" icon="calendar" href="/integrations/google-calendar">
     Connect your calendar for availability and booking.

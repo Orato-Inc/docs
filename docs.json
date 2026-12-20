@@ -32,6 +32,8 @@
               "assistants/settings",
               "assistants/advanced",
               "assistants/tools",
+              "assistants/advanced-analysis",
+              "assistants/send-call-results",
               "assistants/branding",
               "assistant-templates"
             ]
@@ -92,6 +94,7 @@
               "integrations/slack",
               "integrations/ticketing",
               "integrations/google-calendar",
+              "integrations/calendly",
               "integrations/messaging-and-notifications"
             ]
           }
@@ -105,6 +108,7 @@
             "pages": [
               "api-reference/introduction",
               "developer/api-keys",
+              "developer/conversations-api",
               "developer/widget-integration"
             ]
           }

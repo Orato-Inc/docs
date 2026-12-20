@@ -1,0 +1,179 @@
+---
+title: "Send call results"
+description: "After a call, send the outcome, notes, and analysis fields to Zapier, Make, n8n, or your own CRM webhook."
+icon: "paper-plane"
+---
+
+**Send call results** posts a signed message to a URL you choose when a call finishes. Use it to update the lead in your CRM without copying notes by hand.
+
+The message includes the lead, the call outcome, a ready-to-paste notes block, Advanced Analysis fields, and a booked meeting if there is one. It does not include the transcript. Read the transcript on [Logs](/calls), or pull it with the [Conversations API](/developer/conversations-api).
+
+## Before you start
+
+- Open the assistant, then click **Tools**.
+- Stay on the **After the call** tab.
+- Have a public `https` webhook URL ready, for example from n8n, Zapier, or Make.
+- If you want CRM status from a custom answer, set up [Advanced Analysis](/assistants/advanced-analysis) first and add a **Choice** field.
+- If you do not see **Send call results**, email [support@tryorato.com](mailto:support@tryorato.com) and ask to turn it on for your workspace.
+
+## Set it up
+
+<Steps>
+  <Step title="Add the tool">
+    On **After the call**, under **Available to add**, click **Add** next to **Send call results**.
+  </Step>
+  <Step title="Paste your webhook URL">
+    Paste the URL into **Webhook URL**. It must be a public `https` address. Localhost and private IPs are blocked.
+  </Step>
+  <Step title="Add auth if your tool needs it">
+    If n8n, Zapier, or your server expects a header, fill **Auth header name** and **Auth header value**. Example: name `Authorization`, value `Bearer your-token`.
+
+    Leave both blank if the URL itself is the secret.
+  </Step>
+  <Step title="Choose when to send">
+    Pick **When to send**:
+
+    | Option | Sends when |
+    | --- | --- |
+    | **Connected calls only** | The person picked up. This is the default. No answer, voicemail, and failed calls are skipped. |
+    | **All calls** | Every call, including no answer, voicemail, and failed. |
+    | **Only when goal is reached** | Advanced Analysis marked the goal as reached. |
+  </Step>
+  <Step title="Choose CRM status">
+    Pick **CRM status**:
+
+    | Option | What Orato sends as `result.crm_status` |
+    | --- | --- |
+    | **Don't send** | Empty. Use this if your CRM only needs notes. |
+    | **Map outcomes** | You type the CRM status for each Orato outcome: Qualified, Callback, Not interested, No answer, Voicemail, Failed, Transferred. |
+    | **Analysis field** | The value of a **Choice** field from Advanced Analysis. |
+  </Step>
+  <Step title="Save and copy the signing secret">
+    Click **Save settings**. Copy the **Signing secret** now. Orato shows it once. Use it to check that a message really came from Orato.
+  </Step>
+  <Step title="Send a test">
+    Click **Send test**. Your catcher should receive a message with `test: true`. Confirm it arrived, then turn on the live Zap, scenario, or workflow.
+
+    Filter out `test: true` in n8n, Zapier, or Make so a test does not update a real lead.
+  </Step>
+</Steps>
+
+## Connect n8n, Zapier, or Make
+
+<AccordionGroup>
+  <Accordion title="n8n" icon="diagram-project">
+    1. Create a workflow with a **Webhook** node. Set method to **POST**. Copy the production URL.
+    2. Paste that URL into Orato **Webhook URL** and click **Save settings**.
+    3. Click **Send test** in Orato, then listen for the test event in n8n.
+    4. Add an **IF** node: continue only when `test` is false.
+    5. Add your CRM node. Match the lead by `lead.crm_id` when it is present. Otherwise match by `lead.phone` or `lead.email`.
+    6. Set status from `result.crm_status`. Set notes from `result.notes_text`.
+    7. Activate the workflow. Place a real call and check the CRM.
+  </Accordion>
+  <Accordion title="Zapier" icon="bolt">
+    1. Create a Zap with **Webhooks by Zapier**, then **Catch Hook**. Copy the hook URL into Orato.
+    2. Click **Send test** in Orato and pull the sample into Zapier.
+    3. Add a filter: continue only when `test` is false.
+    4. Add your CRM **Update** step. Match by `lead.crm_id`, or by phone or email. Set status and notes from `result.crm_status` and `result.notes_text`.
+    5. Turn the Zap on.
+  </Accordion>
+  <Accordion title="Make" icon="share-nodes">
+    1. Create a scenario with **Custom webhook**. Copy the URL into Orato.
+    2. Click **Send test** and let Make learn the data structure.
+    3. Add a filter so `test` equal to true stops the scenario.
+    4. Add your CRM **Update a record** step, using the same fields as n8n above.
+    5. Turn the scenario on.
+  </Accordion>
+</AccordionGroup>
+
+## What the message contains
+
+Orato sends JSON. The fields you will use most:
+
+| Field | Use |
+| --- | --- |
+| `event_id` | Ignore repeats. The same call can be delivered more than once. |
+| `test` | `true` only for **Send test**. |
+| `lead.crm_id` | Your CRM lead ID, only when the lead arrived through a [lead webhook](/integrations/lead-webhooks). CSV and manual leads have no CRM ID. Match those by phone or email. |
+| `lead.phone` and `lead.email` | Match the lead when `crm_id` is empty. |
+| `result.outcome` | Orato outcome, for example `qualified`. |
+| `result.crm_status` | The status you mapped, ready for the CRM. |
+| `result.summary` | Short call summary. |
+| `result.notes_text` | Ready-to-paste notes: outcome, status, summary, analysis fields, and meeting time. |
+| `analysis.fields` | Advanced Analysis values, keyed by the field **Key**. |
+| `analysis.goal_reached` | `true` when the goal field matched. |
+| `call.recording_url` | Recording link, if recording is on. |
+| `meeting.start_time` | Booked meeting time, if the agent booked one. |
+| `meeting.timezone` | Time zone of that meeting. |
+
+There is no transcript in this message.
+
+Example:
+
+```json
+{
+  "version": 1,
+  "event": "call.completed",
+  "event_id": "evt_123",
+  "test": false,
+  "lead": {
+    "name": "Asha",
+    "phone": "+9198XXXX3210",
+    "email": "asha@example.com",
+    "crm_id": "BIGIN-1042"
+  },
+  "result": {
+    "outcome": "qualified",
+    "crm_status": "Qualified",
+    "notes_text": "Outcome: qualified\nCRM status: Qualified\nSummary: Asked for a site visit on Saturday."
+  },
+  "analysis": {
+    "goal_reached": true,
+    "fields": {
+      "budget": 8500000,
+      "interested": "Yes"
+    }
+  }
+}
+```
+
+## Check that the message is from Orato
+
+Each request includes `X-Orato-Signature` in this form:
+
+```text
+t=<unix seconds>,v1=<hex>
+```
+
+To verify:
+
+1. Read the raw request body. Do not parse it first.
+2. Build the string `<t>.<raw body>`.
+3. Compute HMAC-SHA256 of that string with your signing secret.
+4. Compare the hex result to `v1`.
+5. Reject the request if `t` is more than 5 minutes old.
+
+Also check `X-Orato-Event: call.completed`. Always de-duplicate on `event_id`.
+
+## If a delivery fails
+
+Open the assistant **Tools** page and look at **Delivery log**. Click **Resend** on a failed row.
+
+Orato retries a failed delivery after 1 minute, 5 minutes, 30 minutes, 2 hours, and 6 hours. Each retry keeps the same `event_id`.
+
+On the call in **Logs**, **View details** shows **Sent to CRM** when the webhook succeeded.
+
+## Change the secret
+
+Click **Generate new secret**. Copy the new value. The old secret stops working.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Advanced Analysis" icon="list-check" href="/assistants/advanced-analysis">
+    Create the custom fields this webhook can send.
+  </Card>
+  <Card title="Lead webhooks" icon="link" href="/integrations/lead-webhooks">
+    Send new CRM leads into Orato, with a CRM ID for later updates.
+  </Card>
+</CardGroup>

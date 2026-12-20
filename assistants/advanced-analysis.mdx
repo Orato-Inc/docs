@@ -1,0 +1,116 @@
+---
+title: "Advanced Analysis"
+description: "After each connected call, extract the answers you care about, such as budget, city, or interest, and save them on the call."
+icon: "list-check"
+---
+
+**Advanced Analysis** reads the call transcript after the call ends and fills in fields you define. Use it when you need more than the built-in outcome, for example "What budget did they mention?" or "Did they agree to a site visit?"
+
+The results show on the call in [Logs](/calls). If you also use [Send call results](/assistants/send-call-results), those field values go to your CRM webhook.
+
+## Before you start
+
+- Open the assistant, then click **Tools** in the left menu.
+- Stay on the **After the call** tab.
+- If you do not see **Advanced Analysis**, email [support@tryorato.com](mailto:support@tryorato.com) and ask to turn it on for your workspace.
+
+## Set it up
+
+<Steps>
+  <Step title="Add the tool">
+    On **After the call**, under **Available to add**, click **Add** next to **Advanced Analysis**.
+  </Step>
+  <Step title="Add optional context">
+    In **Context**, write one or two lines about your business. This helps the model understand your words and units.
+
+    Example:
+
+    ```text
+    We sell 2 and 3 BHK flats in Pune. Budget is always in Indian rupees.
+    ```
+  </Step>
+  <Step title="Create your first field">
+    Click the first field. Fill these in:
+
+    | Field | What to enter |
+    | --- | --- |
+    | **Name** | The label you want to see, for example `Budget` |
+    | **Key** | A short code used in exports and webhooks. Orato fills this from the name, for example `budget`. You can change it. |
+    | **Type** | How the answer should look. See the type list below. |
+    | **Instruction** | What to pull from the transcript. This is required. |
+
+    Example instruction:
+
+    ```text
+    The caller's stated budget for the property, as a number in rupees. If they did not say a budget, leave empty.
+    ```
+  </Step>
+  <Step title="Add more fields if you need them">
+    Click **Add field**. You can add up to 20 fields. Use the up and down arrows on a field to change the order.
+  </Step>
+  <Step title="Save">
+    Click **Save & enable**. The tool is on for the next connected call.
+
+    Click **Save draft** if you want to keep the fields without turning the tool on yet.
+  </Step>
+  <Step title="Test on an old call">
+    Click **Test on past transcript**. Pick a call, then run the test. Nothing is saved and nothing is charged. Use this to check that each instruction is clear.
+  </Step>
+</Steps>
+
+## Field types
+
+| Type | Use it for | Example |
+| --- | --- | --- |
+| **Text** | A short free-text answer | Preferred locality |
+| **Number** | A number that can have decimals | Budget |
+| **Whole number** | A count | Number of bedrooms |
+| **Yes/No** | A true or false answer | Asked for a callback |
+| **Choice** | One value from a list you set | Interested, Not now, Wrong number |
+| **Date** | A calendar date | Preferred visit date |
+| **Date & time** | A date with a time | Callback time |
+| **List of text** | Several text values | Features they asked about |
+| **List of numbers** | Several numbers | Quoted prices |
+
+For **Choice**, type each option and press Enter. You can add up to 10 options.
+
+**Default** is optional. Orato uses it when the call did not mention that field.
+
+## Mark a campaign goal
+
+A goal tells Orato when the call succeeded. You can mark one field as the goal.
+
+- On a **Yes/No** field, turn on **Use as goal**. The goal is reached when that field is Yes.
+- On a **Choice** field, pick a **Goal option**. The goal is reached when the extracted value matches that option.
+
+[Send call results](/assistants/send-call-results) can send a webhook only when the goal is reached.
+
+## See the answers on a call
+
+1. Open **Logs** and stay on **Calls**.
+2. Open the call.
+3. Open **View details**.
+4. Read the **Analysis** section. Each field you created is listed with the extracted value.
+
+If the call was voicemail, no answer, or too short, analysis is skipped.
+
+## Billing
+
+The Tools page shows the price next to **Runs after each connected call**. You pay that amount once per analysed call. Test runs are free. The charge also appears as **Advanced analysis** on the call's billing details.
+
+## Tips
+
+- Write the instruction as a clear question. Vague instructions give messy answers.
+- Prefer **Choice** or **Yes/No** when you will update a CRM status. Free text is harder to map.
+- After you change fields, test again on a past transcript before the next campaign.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Send call results" icon="paper-plane" href="/assistants/send-call-results">
+    Push outcome, notes, and these fields to your CRM.
+  </Card>
+  <Card title="Logs" icon="file-lines" href="/calls">
+    Read transcripts, summaries, and analysis on each call.
+  </Card>
+</CardGroup>

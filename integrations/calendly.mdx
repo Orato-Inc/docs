@@ -1,0 +1,104 @@
+---
+title: "Calendly"
+description: "Connect Calendly once, then let an assistant offer times and book a meeting during the call."
+icon: "calendar-days"
+---
+
+Connect Calendly for the whole workspace. After that, any assistant can offer open times and book the meeting while the caller is still on the line. The invitee gets the usual Calendly email.
+
+Use this when your team already books on Calendly. If you book on Google Calendar instead, see [Google Calendar](/integrations/google-calendar).
+
+<Frame>
+  ![Integrations page](/images/app/integrations.jpg)
+</Frame>
+
+## Before you start
+
+- Only Owners and Admins can connect integrations. See [Team and roles](/account/team-and-roles).
+- Use a Calendly event type that is one-on-one and has no required custom questions.
+- If **Calendly** is missing from **Integrations**, or the page says it is not enabled, email [support@tryorato.com](mailto:support@tryorato.com).
+- An agent can use Calendly or Google Calendar availability, not both at the same time.
+
+## Connect Calendly
+
+<Steps>
+  <Step title="Open Calendly">
+    Go to **Integrations**. Click **Connect** on the **Calendly** card. You can also open **Manage Calendly** after it is connected.
+  </Step>
+  <Step title="Sign in">
+    Click **Connect Calendly**. Sign in to Calendly and approve access. The page then shows **Connected as** your Calendly name.
+  </Step>
+  <Step title="Choose the event type">
+    Under **Booking settings**, pick the **Event type** agents may book. Types that Orato cannot book stay in the list but cannot be selected.
+  </Step>
+  <Step title="Set how times are offered">
+    | Setting | Default | What it does |
+    | --- | --- | --- |
+    | **Times to offer on the call** | 3 times | The agent offers 2 or 3 open slots. |
+    | **Earliest booking (minutes from now)** | 60 | Skip slots that start too soon. At call time, Orato always keeps at least 10 minutes of notice. |
+    | **How far ahead to look (days)** | 7 | How many days of Calendly availability the agent can see. Maximum 14. |
+  </Step>
+  <Step title="Save">
+    Click **Save settings**.
+  </Step>
+</Steps>
+
+<Note>
+  Free Calendly plans allow a small number of API bookings per day. Paid plans have higher limits. Invitees reschedule or cancel from the Calendly email links.
+</Note>
+
+## Turn it on for an assistant
+
+<Steps>
+  <Step title="Open Tools">
+    Open the assistant, click **Tools**, and stay on **During the call**.
+  </Step>
+  <Step title="Add the tool">
+    Click **Add** next to **Book meetings with Calendly**.
+
+    If **Add** is disabled, read the warning on the tool:
+
+    | Warning | What to do |
+    | --- | --- |
+    | **Set up Calendly on the Integrations page** | Connect Calendly first. |
+    | **Pick an event type on the Integrations page** | Save an event type in Calendly settings. |
+    | **Turn off Google calendar availability first** | Turn off **Check calendar availability** on this agent. Only one meeting tool can be on. |
+  </Step>
+  <Step title="Tell the agent when to book">
+    Add a line to the assistant [instructions](/assistants/prompt):
+
+    ```text
+    When the caller wants a meeting, offer the available times, confirm the one they pick,
+    ask for their email, and book it. Do not invent times.
+    ```
+  </Step>
+  <Step title="Test">
+    Click **Test agent** and ask to book a meeting. Then open the call in **Logs**, choose **View details**, and check **Meeting booked**.
+  </Step>
+</Steps>
+
+## After a booking
+
+- The caller gets a Calendly confirmation email.
+- The call record shows **Meeting booked**, with the time, **Calendly** as the provider, and a reschedule link when Calendly provides one.
+- If you also use [Send call results](/assistants/send-call-results), the webhook includes `meeting.start_time` and `meeting.timezone`.
+
+## Keep the connection healthy
+
+| Action | How |
+| --- | --- |
+| Refresh event types | On the Calendly page, click **Sync**. |
+| Event type disappeared | The page asks you to pick an event type again. Choose one and save. |
+| Access expired | Click **Reconnect**. |
+| Stop booking | Click **Disconnect**. Agents stop offering Calendly times. Agent switches stay as they are. |
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Google Calendar" icon="calendar" href="/integrations/google-calendar">
+    Book on Google Calendar instead of Calendly.
+  </Card>
+  <Card title="Tools" icon="wrench" href="/assistants/tools">
+    Other actions the assistant can take on a call.
+  </Card>
+</CardGroup>

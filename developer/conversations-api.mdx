@@ -1,0 +1,65 @@
+---
+title: "Conversations API"
+description: "Read call and conversation records, including transcripts, from your server with a secret API key."
+icon: "messages"
+---
+
+Use this API when you need call records on your own server. The [Send call results](/assistants/send-call-results) webhook does not include the transcript. This API does.
+
+Create a **Secret key** in **Developer → API Keys**. See [API keys](/developer/api-keys). Send it as a Bearer token. Never put a secret key in a browser or mobile app.
+
+Base URL:
+
+```text
+https://app.tryorato.com
+```
+
+## List conversations
+
+```bash
+curl "https://app.tryorato.com/api/v1/conversations?page=1&limit=50" \
+  -H "Authorization: Bearer sk_live_YOUR_SECRET_KEY"
+```
+
+Useful query values:
+
+| Query | What it does |
+| --- | --- |
+| `page` | Page number. Starts at 1. |
+| `limit` | Rows per page. Default 50. |
+| `type` | `phone`, `widget`, `inbound`, `outbound`, or `all`. |
+| `status` | `completed`, `in-progress`, `no-answer`, `failed`, or `all`. |
+| `outcome` | For example `qualified`, `callback`, `not-interested`, `no-answer`, `voicemail`, `transferred`, `failed`. |
+| `startDate` and `endDate` | Date range. |
+| `search` | Search by name, phone, or summary. |
+
+The response includes `data.conversations` and `data.pagination`.
+
+## Get one conversation
+
+```bash
+curl "https://app.tryorato.com/api/v1/conversations/CALL_ID" \
+  -H "Authorization: Bearer sk_live_YOUR_SECRET_KEY"
+```
+
+Use the `_id` from the list response as `CALL_ID`. The record includes the transcript, summary, outcome, recording link when recording is on, Advanced Analysis values, and meeting booking when a meeting was booked. Prefer this endpoint when you need the transcript for one call.
+
+## Counts
+
+```bash
+curl "https://app.tryorato.com/api/v1/conversations/stats" \
+  -H "Authorization: Bearer sk_live_YOUR_SECRET_KEY"
+```
+
+This returns conversation counts for the same filters as the list.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="API keys" icon="key" href="/developer/api-keys">
+    Create and revoke secret keys.
+  </Card>
+  <Card title="Send call results" icon="paper-plane" href="/assistants/send-call-results">
+    Push outcome and notes to your CRM as soon as a call ends.
+  </Card>
+</CardGroup>
